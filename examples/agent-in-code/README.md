@@ -4,7 +4,7 @@ Define an Autessa agent with the Autessa CDK, in a few lines of TypeScript, Pyth
 tool it calls and its firewall policy. Test it offline, chat with it on your machine using Autessa's
 models, then deploy the same code to Autessa unchanged.
 
-> Private preview. Not yet released.
+> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
 
 The agent is a bike shop's repair desk. `RepairDesk` answers questions about repairs with one tool,
 `LookupRepair` (`tools/lookup-repair.as`), and its own firewall policy, written with the shorthand:

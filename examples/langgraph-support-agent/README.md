@@ -4,7 +4,7 @@ A customer-support agent built with LangGraph (LangChain v1 `create_agent`) on C
 three things in a few lines: the **AI Application Firewall** on every step, **answers from your
 Drive**, and **a person approves each refund** before the refund tool runs.
 
-> Private preview. Not yet released.
+> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
 
 ## What you'll see
 

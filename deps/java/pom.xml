@@ -5,7 +5,7 @@
 
   The one parent POM for every Java example. It pins the versions the examples use.
 
-  Private preview: the Autessa libraries are not on Maven Central yet. Until they are, install
+  Until the Autessa libraries are on Maven Central, install
   them into your local Maven repository once:
 
       git clone https://github.com/Autessa-Inc/autessa-java

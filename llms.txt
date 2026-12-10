@@ -1,6 +1,6 @@
 # autessa-examples
 
-> Runnable examples that add Autessa features (AI Application Firewall, SecurePass redaction, Drive and table search, agent tools, approvals, attack simulation, synthetic data, evaluations, agents and the Autessa CDK) to agents built with LangGraph, Pipecat, LiveKit, the Vercel AI SDK, MCP, Spring AI, LiteLLM and GitHub Actions. Private preview. Every example runs in mock mode against a local stub (examples/_stub) without keys.
+> Runnable examples that add Autessa features (AI Application Firewall, SecurePass redaction, Drive and table search, agent tools, approvals, attack simulation, synthetic data, evaluations, agents and the Autessa CDK) to agents built with LangGraph, Pipecat, LiveKit, the Vercel AI SDK, MCP, Spring AI, LiteLLM and GitHub Actions. Every example runs in mock mode against a local stub (examples/_stub) without keys.
 
 Conventions: the Autessa key is read from AUTESSA_API_KEY and sent as-is in the Authorization header, with no "Bearer" prefix. The base URL is https://api.autessa.com; override it with AUTESSA_BASE_URL. Models are Anthropic (ANTHROPIC_API_KEY). Library versions are set in deps/versions.json.
 

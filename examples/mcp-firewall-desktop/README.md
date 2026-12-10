@@ -1,6 +1,6 @@
 # MCP firewall for Claude Desktop
 
-> Private preview. Not yet released.
+> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
 
 Put the Autessa AI Application Firewall in front of any MCP server, without changing the server. [`@autessa/mcp-firewall`](https://github.com/Autessa-Inc/autessa-mcp/tree/main/packages/mcp-firewall) is a proxy: your MCP client (Claude Desktop, Claude Code, or any other) talks to the proxy, and the proxy talks to the server.
 
@@ -72,7 +72,7 @@ Put the firewall command first and the server you already run after `--`. In Cla
   }
 ```
 
-During the private preview `@autessa/mcp-firewall` is not on npm. Use the copy this example installs instead:
+Until @autessa/mcp-firewall is on npm, use the copy this example installs instead:
 `"command": "node", "args": ["/path/to/examples/mcp-firewall-desktop/node_modules/@autessa/mcp-firewall/dist/cli.js", "--", "npx", "tsx", "/path/to/.../src/notes-server.ts"]`.
 
 Claude Code:

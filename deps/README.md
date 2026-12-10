@@ -1,6 +1,6 @@
 # Where the examples get the Autessa libraries
 
-> Private preview. The Autessa libraries are not on PyPI, npm or Maven Central yet.
+> The Autessa libraries are not on PyPI, npm or Maven Central yet.
 
 Until they are, every example gets them from this folder. That way there is one place to change later.
 

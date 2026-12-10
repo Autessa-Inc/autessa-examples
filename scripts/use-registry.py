@@ -5,7 +5,7 @@
     python scripts/use-registry.py          # rewrite in place
     python scripts/use-registry.py --check  # only list what would change
 
-During the private preview the examples get the Autessa libraries from:
+Until the libraries are on the registries, the examples get the Autessa libraries from:
 
 * Python: git URLs pinned to a commit, in deps/python/*.txt
 * TypeScript: packed tarballs in deps/js/*.tgz, referenced as "file:../../deps/js/<name>-<version>.tgz"

@@ -5,7 +5,7 @@ Autessa checks the request against the card's limits and your rules and, for lar
 approve it by push notification. While the person decides, the bot tells the caller and checks again. Once it
 is approved, your code (never the LLM) reads the single-use card to pay with it.
 
-> Private preview. Not yet released.
+> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
 
 ## What you'll see
 

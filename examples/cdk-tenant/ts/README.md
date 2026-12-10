@@ -4,7 +4,7 @@ A whole Autessa tenant in one TypeScript file: two tables, a shared AutessaScrip
 reads a secret by name, an agent with its own phone line, a React app, and who may use what. Preview every change (access changes are flagged), then deploy to a dev
 and a prod tenant from your laptop or from CI.
 
-> Private preview. Not yet released.
+> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
 
 ## What you'll see
 

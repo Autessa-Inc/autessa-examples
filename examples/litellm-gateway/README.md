@@ -4,7 +4,7 @@ Already route your models through a [LiteLLM](https://docs.litellm.ai) proxy? Ad
 Application Firewall as a guardrail: every prompt is checked before Claude sees it, and every reply
 before your user does. No change to your app code.
 
-> Private preview. Not yet released.
+> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
 
 ## What you'll see
 
@@ -31,7 +31,7 @@ poisoned tool definition (pre_call with tools)   -> {"action": "BLOCKED", "block
    Set `AUTESSA_POLICY_NAME` to a firewall policy in `ENFORCE` mode with a rule that blocks prompt injection
    (create it under AI Application Firewall). A new company has no enforcing policy, so without it every case
    answers `{"action": "NONE"}`: the firewall only flags.
-   During the private preview, also set `GITHUB_TOKEN` (read access to the Autessa repos; used once at build time).
+   `GITHUB_TOKEN` is optional: set it only if GitHub rate-limits the build (used once at build time).
 
 2. **Start it:**
 

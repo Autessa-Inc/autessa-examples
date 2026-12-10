@@ -3,6 +3,6 @@ livekit-agents==1.8.10
 livekit-plugins-anthropic==1.8.10
 anthropic==1.17.0
 
-# Autessa. Private preview: these lines install from GitHub at a pinned commit.
+# Autessa: until the libraries are on PyPI, these lines install them from GitHub at a pinned commit.
 # To switch to registry versions later, see ../../deps/README.md (one place for every example).
 -r ../../deps/python/livekit-plugins-autessa.txt

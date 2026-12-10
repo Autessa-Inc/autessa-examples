@@ -5,7 +5,7 @@ phone numbers, secrets by name, React apps, and permissions. Preview each change
 someone more access is marked **WIDENS**, anything that costs money **WILL PURCHASE**), then deploy the
 same project to a dev and a prod tenant, by hand or from CI.
 
-> Private preview. Not yet released.
+> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
 
 Want a complete app to start from instead? [autessa-cdk-sample](https://github.com/Autessa-Inc/autessa-cdk-sample)
 is a small help desk built with the Autessa CDK (tables, tools, an agent, a staff app and a customer portal) that

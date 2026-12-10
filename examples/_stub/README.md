@@ -1,6 +1,6 @@
 # Mock mode: the local stub
 
-> Private preview. Not yet released.
+> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
 
 Every example can run without real keys. The stub is a small local server that answers like the
 Autessa API and the Anthropic Messages API, using the documented response shapes. Nothing leaves your

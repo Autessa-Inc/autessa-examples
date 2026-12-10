@@ -42,7 +42,7 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: maven
-      # Private preview only: the Autessa libraries are not on Maven Central yet.
+      # Until the Autessa libraries are on Maven Central:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: Autessa-Inc/autessa-java
@@ -71,7 +71,7 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: maven
-      # Private preview only: the Autessa libraries are not on Maven Central yet.
+      # Until the Autessa libraries are on Maven Central:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: Autessa-Inc/autessa-java
@@ -97,7 +97,7 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: maven
-      # Private preview only: the Autessa libraries are not on Maven Central yet.
+      # Until the Autessa libraries are on Maven Central:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: Autessa-Inc/autessa-java

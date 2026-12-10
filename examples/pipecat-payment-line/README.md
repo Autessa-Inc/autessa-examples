@@ -5,7 +5,7 @@ line. Autessa adds the **AI Application Firewall** (what the caller says and wha
 say) and **SecurePass** redaction: both sides are recorded, uploaded in chunks during the call, and
 the card number is redacted from the **full** recording when the call ends.
 
-> Private preview. Not yet released.
+> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
 
 ## What you'll see
 

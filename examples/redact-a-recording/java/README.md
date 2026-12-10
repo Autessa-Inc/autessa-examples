@@ -1,12 +1,12 @@
 # Redact a recording (Java)
 
-> Private preview. Not yet released.
+> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
 
 The Java version of [Redact a recording](../README.md): send `../sample.wav` to SecurePass, print where the card number was, and save the redacted audio.
 
 ## Run it (3 steps)
 
-1. Install the Autessa Java libraries once (private preview; see [deps/java/pom.xml](../../../deps/java/pom.xml)):
+1. Install the Autessa Java libraries once (not on Maven Central yet; see [deps/java/pom.xml](../../../deps/java/pom.xml)):
    ```bash
    git clone https://github.com/Autessa-Inc/autessa-java && (cd autessa-java && ./mvnw install -DskipTests)
    ```

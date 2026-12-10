@@ -1,6 +1,6 @@
 # Spring AI bank assistant
 
-> Private preview. Not yet released.
+> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
 
 A member-support assistant for a bank: Spring Boot, a Spring AI `ChatClient`, Claude on Anthropic. Autessa adds the AI Application Firewall (as a Spring AI advisor) and Autessa agent tools (account lookup, help-center search, SMS, email, approvals) with two dependencies and three lines.
 
@@ -14,7 +14,7 @@ A member-support assistant for a bank: Spring Boot, a Spring AI `ChatClient`, Cl
 
 ## Run it (3 steps)
 
-1. Install the Autessa Java libraries once (private preview; see [deps/java/pom.xml](../../deps/java/pom.xml)):
+1. Install the Autessa Java libraries once (not on Maven Central yet; see [deps/java/pom.xml](../../deps/java/pom.xml)):
    ```bash
    git clone https://github.com/Autessa-Inc/autessa-java && (cd autessa-java && ./mvnw install -DskipTests)
    ```

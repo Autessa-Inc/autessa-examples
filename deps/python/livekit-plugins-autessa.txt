@@ -3,4 +3,4 @@
 -r autessa-redact.txt
 -r autessa-evals.txt
 -r autessa-cards.txt
-livekit-plugins-autessa @ git+https://github.com/Autessa-Inc/livekit-plugins-autessa@578591c9ff06d328627ab836f8f9d26d2bc49ab1
+livekit-plugins-autessa @ git+https://github.com/Autessa-Inc/livekit-plugins-autessa@c2d0222dd03250c99a725233c829759b6295526c

@@ -1,6 +1,6 @@
 # Autessa CDK: a member-services tenant (Java)
 
-> Private preview. Not yet released.
+> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
 
 A whole Autessa tenant in one Java class: two tables, a shared AutessaScript type, a tool, an agent with a firewall policy and its own phone line, a secret referenced by name, a small React app, roles, grants, row-level security and an API key scope. The same project deploys to two stages, `dev` and `prod`, each its own tenant. Every diff marks changes that give someone more access with `WIDENS`, and changes that cost money with `WILL PURCHASE`.
 
@@ -32,7 +32,7 @@ PowerShell splits an unquoted Maven option such as `-Dautessa.stage=dev` at the 
 
 ## Run it (3 steps)
 
-1. Install the Autessa Java libraries once (private preview; see [deps/java/pom.xml](../../../deps/java/pom.xml)):
+1. Install the Autessa Java libraries once (not on Maven Central yet; see [deps/java/pom.xml](../../../deps/java/pom.xml)):
    ```bash
    git clone https://github.com/Autessa-Inc/autessa-java && (cd autessa-java && ./mvnw install -DskipTests)
    ```

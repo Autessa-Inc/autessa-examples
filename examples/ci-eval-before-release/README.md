@@ -4,7 +4,7 @@ Attack-test your agent on every pull request with the Autessa attack simulator, 
 when it lets too much through. Works with any agent you can reach over HTTP; this one is a tiny
 member-support bot on Claude.
 
-> Private preview. Not yet released.
+> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
 
 ## What you'll see
 

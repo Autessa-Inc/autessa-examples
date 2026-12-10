@@ -1,6 +1,6 @@
 # Vercel AI SDK chat + Autessa
 
-> Private preview. Not yet released.
+> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
 
 A minimal Next.js chat app on the [Vercel AI SDK](https://ai-sdk.dev) 7 and Claude (`claude-opus-5-5`), with two Autessa features attached:
 

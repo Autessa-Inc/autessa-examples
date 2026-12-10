@@ -3,7 +3,7 @@
 Remove card numbers from a call recording with Autessa SecurePass: one request with curl, or a few
 lines of Python, TypeScript or Java.
 
-> Private preview. Not yet released.
+> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
 
 ## What you'll see
 

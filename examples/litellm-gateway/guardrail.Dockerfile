@@ -9,8 +9,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /
 
 COPY deps/python/ /deps/
 
-# Private preview: the packages come from private GitHub repos, so pass a read token as a build
-# secret (never a build arg). The token is used for this one step only and is not stored in the image.
+# The GitHub token is optional: pass one as a build secret only if GitHub rate-limits the build
+# (never a build arg). The token is used for this one step only and is not stored in the image.
 RUN --mount=type=secret,id=github_token,required=false \
     if [ -s /run/secrets/github_token ]; then \
       export GIT_CONFIG_COUNT=1 \

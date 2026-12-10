@@ -5,7 +5,7 @@ The agent asks to pay; Autessa checks the request against the card's limits and 
 amounts, asks a person to approve it by push notification. Your code, not the model, waits for the decision,
 reads the approved single-use card and fills the store's checkout. The card number never reaches the model.
 
-> Private preview. Not yet released.
+> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
 
 ## What you'll see
 
