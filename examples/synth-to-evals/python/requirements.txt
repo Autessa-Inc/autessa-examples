@@ -1,0 +1,6 @@
+# The agent: Claude through the Anthropic SDK. Autessa: synthetic data and evaluations.
+anthropic==2.5.0
+-r ../../../deps/python/autessa-synth.txt
+-r ../../../deps/python/autessa-evals.txt
+# Tests
+pytest==9.2.0

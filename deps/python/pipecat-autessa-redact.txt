@@ -1,0 +1,3 @@
+# pipecat-autessa-redact: Autessa preview build, pinned to a commit. See deps/README.md to switch to registry versions.
+-r autessa-redact.txt
+pipecat-autessa-redact @ git+https://github.com/Autessa-Inc/pipecat-autessa@623d3e7ac548193c455cdf5d4cc86ced9b8419cf#subdirectory=packages/pipecat-autessa-redact

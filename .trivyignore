@@ -1,0 +1,15 @@
+# Accepted findings for the trivy-scan check. Each entry says why it is ignored.
+# Review date for every entry: 2027-03-01.
+#
+# The Spring example (examples/spring-ai-bank-assistant) runs on Spring Boot 3.5 / Spring Framework 6.2 /
+# Spring AI 1.1. The fixes below exist only on Spring Framework 7 / Spring AI 2 (Spring Boot 4). The Autessa
+# Spring advisor does not fully support that line yet (its tool checks need Spring AI 1.x), so the example
+# stays on Boot 3 until it does. Everything that has a fix on Boot 3 was upgraded in deps/java/pom.xml.
+
+# org.springframework:spring-webmvc and spring-webflux 6.2.19: fixed only in 7.0.9 (Spring Boot 4).
+CVE-2026-47884
+CVE-2026-47890
+CVE-2026-47892
+
+# io.modelcontextprotocol.sdk:mcp-core 0.18.2 (pulled in by Spring AI 1.1): fixed only in 1.0.0, which needs Spring AI 2.
+CVE-2026-35568

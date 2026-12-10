@@ -1,0 +1,34 @@
+# LiteLLM proxy with the Autessa AI Application Firewall as its guardrail.
+#   cp .env.example .env    # fill in the keys
+#   docker compose up --build
+# Then send chat requests to LiteLLM at http://localhost:4000; the model behind it is Claude.
+services:
+  litellm:
+    image: ghcr.io/berriai/litellm:v1.110.2
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    ports: ["4000:4000"]
+    volumes:
+      - ./litellm_config.yaml:/app/config.yaml:ro
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?set ANTHROPIC_API_KEY in .env}
+      GUARDRAIL_API_KEY: ${GUARDRAIL_API_KEY:?set GUARDRAIL_API_KEY in .env}
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?set LITELLM_MASTER_KEY in .env}
+    depends_on:
+      guardrail:
+        condition: service_healthy
+
+  guardrail:
+    build:
+      context: ../..
+      dockerfile: examples/litellm-gateway/guardrail.Dockerfile
+      secrets: [github_token]
+    environment:
+      AUTESSA_API_KEY: ${AUTESSA_API_KEY:?set AUTESSA_API_KEY in .env}
+      GUARDRAIL_API_KEY: ${GUARDRAIL_API_KEY:?set GUARDRAIL_API_KEY in .env}
+      AUTESSA_BASE_URL: ${AUTESSA_BASE_URL:-https://api.autessa.com}
+      AUTESSA_POLICY_NAME: ${AUTESSA_POLICY_NAME:-}
+    expose: ["8080"]
+
+secrets:
+  github_token:
+    environment: GITHUB_TOKEN

@@ -1,0 +1,13 @@
+# Each stage is one tenant (an Autessa company). Deploy keys come from the environment, never from this file.
+stages:
+  - name: dev
+    tenant: YOUR_DEV_COMPANY_ID
+    deployKeyEnv: AUTESSA_DEPLOY_KEY_DEV
+    variables: { model: "small", greeting: "Hi from dev!" }
+    allowPhonePurchase: true   # deploy may buy the member-line number here (still needs -Dautessa.allowPurchase=true)
+  - name: prod
+    tenant: YOUR_PROD_COMPANY_ID
+    deployKeyEnv: AUTESSA_DEPLOY_KEY_PROD
+    variables: { model: "large" }
+    permissions: { drift: report }
+    allowPhonePurchase: false  # prod never buys a number; bind one the company already owns

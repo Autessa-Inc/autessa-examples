@@ -1,0 +1,24 @@
+{
+  "name": "redact-a-recording-ts",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node redact.ts",
+    "mock": "python ../../_stub/mockrun.py --expect \"POST /clients/call-redaction/redact\" --expect-output \"redacted CARD_NUMBER\" -- node redact.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@autessa/core": "file:../../../deps/js/autessa-core-0.1.0.tgz",
+    "@autessa/redact": "file:../../../deps/js/autessa-redact-0.1.0.tgz"
+  },
+  "overrides": {
+    "@autessa/core": "$@autessa/core"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "typescript": "5.9.3"
+  }
+}

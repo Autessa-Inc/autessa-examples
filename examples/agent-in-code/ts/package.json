@@ -1,0 +1,27 @@
+{
+  "name": "agent-in-code-ts",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "autessa-cdk test",
+    "check": "autessa-cdk test --before-deploy",
+    "chat": "autessa-cdk chat RepairDesk",
+    "diff": "autessa-cdk diff --stage dev",
+    "deploy": "autessa-cdk deploy --stage dev",
+    "mock": "python ../../_stub/mockrun.py --expect \"POST /clients/agents/model-turn\" --expect-output \"LookupRepair\" -- npx autessa-cdk chat RepairDesk --message \"Is repair R1001 ready?\"",
+    "mock:deploy": "python ../../_stub/mockrun.py --expect \"POST /clients/deploy/preview\" --expect \"POST /clients/deploy/apply\" -- npx autessa-cdk deploy --stage dev"
+  },
+  "devDependencies": {
+    "@autessa/agents": "file:../../../deps/js/autessa-agents-0.1.0.tgz",
+    "@autessa/cdk": "file:../../../deps/js/autessa-cdk-0.1.0.tgz",
+    "@autessa/core": "file:../../../deps/js/autessa-core-0.1.0.tgz",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "@autessa/agents": "$@autessa/agents",
+    "@autessa/core": "$@autessa/core"
+  }
+}

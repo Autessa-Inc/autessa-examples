@@ -1,0 +1,2 @@
+# The Autessa CDK (autessa-cdk): agents, tools and firewall policies in code, the local test harness and chat.
+-r ../../../deps/python/autessa-cdk.txt

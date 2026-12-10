@@ -1,0 +1,26 @@
+{
+  "name": "synth-to-evals-ts",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node synth-to-evals.ts",
+    "test": "node --test test/pipeline.test.ts && npm run mock",
+    "mock": "python ../../_stub/mockrun.py --expect \"POST /clients/synthetic-data/generate\" --expect \"POST /clients/evaluations/grade\" --expect-output \"graded 6 answers: 6 passed\" -- node synth-to-evals.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@autessa/core": "file:../../../deps/js/autessa-core-0.1.0.tgz",
+    "@autessa/evals": "file:../../../deps/js/autessa-evals-0.1.0.tgz",
+    "@autessa/synth": "file:../../../deps/js/autessa-synth-0.1.0.tgz"
+  },
+  "overrides": {
+    "@autessa/core": "$@autessa/core"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "typescript": "5.9.3"
+  }
+}

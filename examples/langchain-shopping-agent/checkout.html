@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<!-- A stand-in store checkout, with the card fields in an iframe as hosted payment fields usually are. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Checkout</title></head>
+<body>
+  <h1>Checkout</h1>
+  <p>5 reams of printer paper: $42.50</p>
+  <form>
+    <label>Name on card <input name="cc-name" autocomplete="cc-name"></label>
+    <label>ZIP <input name="postal" autocomplete="postal-code"></label>
+    <iframe title="Card details" srcdoc='
+      <label>Card number <input name="cardnumber" autocomplete="cc-number" inputmode="numeric"></label>
+      <label>Expiry <input name="exp-date" autocomplete="cc-exp" placeholder="MM / YY"></label>
+      <label>CVC <input name="cvc" autocomplete="cc-csc"></label>
+    '></iframe>
+    <button type="submit">Pay $42.50</button>
+  </form>
+</body>
+</html>

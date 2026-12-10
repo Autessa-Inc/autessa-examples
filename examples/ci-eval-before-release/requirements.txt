@@ -1,0 +1,3 @@
+# The agent: Claude through the Anthropic SDK, plus the Autessa firewall for --guarded.
+anthropic==2.5.0
+-r ../../deps/python/autessa-firewall.txt

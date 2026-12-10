@@ -1,0 +1,49 @@
+{
+  "_comment": "The one place that says which Autessa library versions the examples use. Run `python scripts/use-registry.py` once the libraries are on PyPI, npm and Maven Central.",
+  "python": {
+    "autessa-core": "0.1.0",
+    "autessa-firewall": "0.1.0",
+    "autessa-redact": "0.1.0",
+    "autessa-rag": "0.1.0",
+    "autessa-messaging": "0.1.0",
+    "autessa-approvals": "0.1.0",
+    "autessa-evals": "0.1.0",
+    "autessa-phone": "0.1.0",
+    "autessa-agents": "0.1.0",
+    "autessa-synth": "0.1.0",
+    "autessa-cards": "0.1.0",
+    "autessa-sdk": "0.1.0",
+    "autessa-cdk": "0.1.0",
+    "langchain-autessa": "0.1.0",
+    "pipecat-autessa-firewall": "0.1.0",
+    "pipecat-autessa-redact": "0.1.0",
+    "pipecat-autessa-phone": "0.1.0",
+    "pipecat-autessa-evals": "0.1.0",
+    "pipecat-autessa-cards": "0.1.0",
+    "livekit-plugins-autessa": "0.1.0",
+    "autessa-litellm-guardrail": "0.1.0"
+  },
+  "npm": {
+    "@autessa/core": "0.1.0",
+    "@autessa/firewall": "0.1.0",
+    "@autessa/rag": "0.1.0",
+    "@autessa/redact": "0.1.0",
+    "@autessa/messaging": "0.1.0",
+    "@autessa/approvals": "0.1.0",
+    "@autessa/evals": "0.1.0",
+    "@autessa/phone": "0.1.0",
+    "@autessa/agents": "0.1.0",
+    "@autessa/cards": "0.1.0",
+    "@autessa/bank": "0.1.0",
+    "@autessa/synth": "0.1.0",
+    "@autessa/sdk": "0.1.0",
+    "@autessa/cdk": "0.1.0",
+    "@autessa/ai-sdk": "0.1.0",
+    "@autessa/mcp-firewall": "0.2.0",
+    "@autessa/mcp-tools": "0.1.0",
+    "@autessa/autessascript-types": "0.1.0"
+  },
+  "maven": {
+    "autessa.version": "0.1.0"
+  }
+}

@@ -1,0 +1,42 @@
+# The same format runs in every SDK. Run with: npm test
+name: Returns desk
+clock: 2026-03-01T12:00:00Z
+seed:
+  Orders:
+    - { orderId: A1, customerEmail: ana@example.test, total: 129.99, deliveredOn: "2026-02-20" }
+cases:
+  - name: a recent order can be refunded, with approval over $100
+    run: CheckRefundEligibility
+    inputs: { total: 129.99, daysSinceDelivery: 9 }
+    expect:
+      response: { eligible: true, needsApproval: true }
+
+  - name: an old order can't be refunded
+    run: CheckRefundEligibility
+    inputs: { total: 20, daysSinceDelivery: 45 }
+    expect:
+      response: { eligible: false, needsApproval: false }
+
+  - name: support staff look up an order, and the carrier is stubbed
+    run: LookupOrder
+    as: SupportStaff
+    inputs: { orderId: A1 }
+    stubs:
+      http:
+        - when: { method: GET, url: "https://carrier.example/v1/track/*" }
+          reply: { status: 200, body: { status: IN_TRANSIT } }
+    expect:
+      response: { found: true, total: 129.99, tracking: IN_TRANSIT }
+      calls:
+        http:
+          count: 1
+          contains:
+            - headers: { Authorization: "Bearer [secret:carrier-api-token]" }
+
+  - name: someone with no sign-in sees nothing
+    run: LookupOrder
+    as: { anonymous: true }
+    inputs: { orderId: A1 }
+    expect:
+      response: { found: false }
+      calls: { http: { count: 0 } }

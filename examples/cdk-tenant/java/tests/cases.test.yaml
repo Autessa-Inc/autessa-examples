@@ -1,0 +1,14 @@
+# The same format runs in every SDK. Run with: mvn autessa-cdk:test
+name: Member cases
+cases:
+  - name: an urgent case is marked high priority
+    run: open-case
+    inputs: { memberId: M1, summary: My card was stolen }
+    expect:
+      response: { ok: true, status: OPEN, priority: HIGH }
+
+  - name: a case needs a summary
+    run: open-case
+    inputs: { memberId: M1 }
+    expect:
+      response: { ok: false, error: { $contains: required } }

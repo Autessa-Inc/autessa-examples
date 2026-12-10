@@ -1,0 +1,45 @@
+{
+  "name": "autessa-example-vercel-ai-chat",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "mock": "tsx scripts/mock-chat.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "4.0.97",
+    "@ai-sdk/react": "4.0.167",
+    "@autessa/agents": "file:../../deps/js/autessa-agents-0.1.0.tgz",
+    "@autessa/ai-sdk": "file:../../deps/js/autessa-ai-sdk-0.1.0.tgz",
+    "@autessa/cards": "file:../../deps/js/autessa-cards-0.1.0.tgz",
+    "@autessa/core": "file:../../deps/js/autessa-core-0.1.0.tgz",
+    "@autessa/evals": "file:../../deps/js/autessa-evals-0.1.0.tgz",
+    "@autessa/firewall": "file:../../deps/js/autessa-firewall-0.1.0.tgz",
+    "@autessa/synth": "file:../../deps/js/autessa-synth-0.1.0.tgz",
+    "ai": "7.0.163",
+    "next": "16.4.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "@autessa/agents": "$@autessa/agents",
+    "@autessa/cards": "$@autessa/cards",
+    "@autessa/core": "$@autessa/core",
+    "@autessa/evals": "$@autessa/evals",
+    "@autessa/firewall": "$@autessa/firewall",
+    "@autessa/synth": "$@autessa/synth"
+  }
+}

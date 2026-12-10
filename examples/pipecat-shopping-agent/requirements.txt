@@ -1,0 +1,8 @@
+# Frameworks (pinned).
+pipecat-ai[anthropic,websocket]==1.15.0
+anthropic==1.17.0
+httpx==0.28.1
+
+# Autessa. Private preview: these lines install from GitHub at a pinned commit.
+# To switch to registry versions later, see ../../deps/README.md (one place for every example).
+-r ../../deps/python/pipecat-autessa-cards.txt

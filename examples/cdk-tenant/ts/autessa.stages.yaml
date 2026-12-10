@@ -1,0 +1,13 @@
+# Where each stage deploys. Replace the tenant ids with your own (Autessa settings > Company).
+stages:
+  - name: dev
+    tenant: <dev tenant id>
+    deployKeyEnv: AUTESSA_DEPLOY_KEY_DEV
+    variables: { greeting: "Hi, this is the returns desk (dev)." }
+    allowPhonePurchase: true   # deploy may buy the ReturnsLine number here (still needs --allow-purchase)
+  - name: prod
+    tenant: <prod tenant id>
+    deployKeyEnv: AUTESSA_DEPLOY_KEY_PROD
+    variables: { greeting: "Hi! I can help you return an order." }
+    permissions: { drift: report }
+    allowPhonePurchase: false  # prod never buys a number; bind one the company already owns

@@ -1,0 +1,8 @@
+# langchain-autessa: Autessa preview build, pinned to a commit. See deps/README.md to switch to registry versions.
+-r autessa-firewall.txt
+-r autessa-rag.txt
+-r autessa-agents.txt
+-r autessa-synth.txt
+-r autessa-evals.txt
+-r autessa-cards.txt
+langchain-autessa @ git+https://github.com/Autessa-Inc/langchain-autessa@9d127b277e8226f56d31cf5614a7e9417d640e3e#subdirectory=python

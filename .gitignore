@@ -1,0 +1,19 @@
+# Local environments and build output
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+.next/
+dist/
+target/
+build/
+.gradle/
+.autessa/
+out/
+*.log
+# Mock-run output files
+examples/**/output/
+# Redacted output written by the examples
+redacted.wav

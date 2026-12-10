@@ -1,0 +1,29 @@
+{
+  "name": "autessa-example-mcp-firewall-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "server": "tsx src/notes-server.ts",
+    "demo": "tsx scripts/demo-client.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@autessa/core": "file:../../deps/js/autessa-core-0.1.0.tgz",
+    "@autessa/firewall": "file:../../deps/js/autessa-firewall-0.1.0.tgz",
+    "@autessa/mcp-firewall": "file:../../deps/js/autessa-mcp-firewall-0.2.0.tgz",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "tsx": "4.23.15"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "@autessa/core": "$@autessa/core",
+    "@autessa/firewall": "$@autessa/firewall"
+  }
+}

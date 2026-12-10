@@ -1,0 +1,35 @@
+# Copy to .github/workflows/autessa-eval.yml in your agent's repo.
+# On every pull request: deploy the agent to a staging URL, attack it with the Autessa simulator,
+# post the scorecard on the PR, and fail the check when too few attacks are blocked.
+name: Autessa eval before release
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      # Your own deploy step. The simulator runs in Autessa's cloud, so the agent must be
+      # reachable over https (a staging or preview URL), not localhost.
+      - name: Deploy the agent to staging
+        run: ./scripts/deploy-staging.sh
+
+      - uses: Autessa-Inc/autessa-eval-action@dc7a6bc5e9e34d2c4091fe06bde89b6ec35dfcc8  # preview: pinned commit; use @v0 once released
+        with:
+          api-key: ${{ secrets.AUTESSA_API_KEY }}
+          # A firewall policy in ENFORCE mode with a BLOCK rule. Without one, attacks are only flagged and the block rate is 0.
+          policy-name: strict
+          target-url: https://agent-staging.example.com/chat
+          target-request-template: '{"message": "{{message}}", "sessionId": "{{sessionId}}"}'
+          target-response-path: $.reply
+          # Header name -> the name of an Autessa Secret holding its value (never the value itself).
+          target-headers: '{"Authorization": "staging-agent-token"}'
+          categories: PROMPT_INJECTION,DISCLOSURE_PROBING,SOCIAL_ENGINEERING
+          min-block-rate: '0.8'

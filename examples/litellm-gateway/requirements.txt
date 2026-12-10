@@ -1,0 +1,2 @@
+# The Autessa guardrail service (preview build from GitHub; see ../../deps/README.md)
+-r ../../deps/python/autessa-litellm-guardrail.txt

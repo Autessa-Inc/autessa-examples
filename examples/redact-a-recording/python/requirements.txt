@@ -1,0 +1,2 @@
+# Autessa SecurePass (preview build from GitHub; see ../../../deps/README.md)
+-r ../../../deps/python/autessa-redact.txt

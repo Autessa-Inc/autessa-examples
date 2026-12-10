@@ -1,0 +1,4 @@
+# Extra pieces for `python agent.py dev` (a real LiveKit voice agent). Not needed for the demo.
+livekit-plugins-deepgram==1.8.10
+livekit-plugins-cartesia==1.8.10
+livekit-plugins-silero==1.8.10

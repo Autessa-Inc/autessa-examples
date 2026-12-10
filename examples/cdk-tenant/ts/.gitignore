@@ -1,0 +1,4 @@
+.autessa/
+node_modules/
+apps/portal/dist/
+apps/portal/src/autessa/

@@ -1,0 +1,8 @@
+# Sample data for `npm run dev`. Made-up people only.
+seed:
+  Orders:
+    - { orderId: A1, customerEmail: ana@example.test, total: 129.99, deliveredOn: "2026-02-20" }
+    - { orderId: A2, customerEmail: ben@example.test, total: 18.5, deliveredOn: "2026-01-02" }
+actors:
+  - { id: owner, label: Table owner, as: null }
+  - { id: staff, label: Support staff, as: SupportStaff }

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Copyright 2026 Autessa, Inc.
+  SPDX-License-Identifier: Apache-2.0
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.autessa.examples</groupId>
+    <artifactId>autessa-examples-parent</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../../../deps/java/pom.xml</relativePath>
+  </parent>
+
+  <artifactId>member-services-cdk</artifactId>
+  <name>Example: a member-services tenant with the Autessa CDK</name>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.autessa</groupId>
+      <artifactId>autessa-cdk</artifactId>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- mvn autessa-cdk:build | autessa-cdk:diff | autessa-cdk:deploy | autessa-cdk:rollback | autessa-cdk:deployments | autessa-cdk:pull -->
+      <plugin>
+        <groupId>com.autessa</groupId>
+        <artifactId>autessa-cdk-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>

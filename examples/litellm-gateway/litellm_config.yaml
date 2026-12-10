@@ -1,0 +1,27 @@
+# LiteLLM proxy config: one Claude model, with the Autessa guardrail before and after every call.
+model_list:
+  - model_name: claude
+    litellm_params:
+      model: anthropic/claude-opus-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+
+guardrails:
+  # What users send, before the model sees it (USER_INPUT; TOOL_DEFINITIONS when tools are sent).
+  - guardrail_name: autessa-input
+    litellm_params:
+      guardrail: generic_guardrail_api
+      mode: pre_call
+      default_on: true
+      api_base: http://guardrail:8080
+      api_key: os.environ/GUARDRAIL_API_KEY   # sent as x-api-key; set it once here
+  # What the model replies, before the user sees it (FINAL_RESPONSE; TOOL_CALL for tool calls).
+  - guardrail_name: autessa-output
+    litellm_params:
+      guardrail: generic_guardrail_api
+      mode: post_call
+      default_on: true
+      api_base: http://guardrail:8080
+      api_key: os.environ/GUARDRAIL_API_KEY
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY   # clients send it as Authorization: Bearer

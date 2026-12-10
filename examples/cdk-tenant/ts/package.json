@@ -1,0 +1,28 @@
+{
+  "name": "cdk-tenant-ts",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "autessa-cdk test",
+    "check": "autessa-cdk test --before-deploy",
+    "dev": "autessa-cdk dev",
+    "build": "autessa-cdk build",
+    "diff:dev": "autessa-cdk diff --stage dev",
+    "deploy:dev": "autessa-cdk deploy --stage dev",
+    "diff:prod": "autessa-cdk diff --stage prod"
+  },
+  "devDependencies": {
+    "@autessa/agents": "file:../../../deps/js/autessa-agents-0.1.0.tgz",
+    "@autessa/autessascript-types": "file:../../../deps/js/autessa-autessascript-types-0.1.0.tgz",
+    "@autessa/cdk": "file:../../../deps/js/autessa-cdk-0.1.0.tgz",
+    "@autessa/core": "file:../../../deps/js/autessa-core-0.1.0.tgz",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "@autessa/agents": "$@autessa/agents",
+    "@autessa/core": "$@autessa/core"
+  }
+}

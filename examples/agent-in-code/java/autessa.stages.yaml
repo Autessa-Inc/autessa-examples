@@ -1,0 +1,6 @@
+# Where this project deploys. Put your tenant's id below, and the dev stage's deploy key in the
+# AUTESSA_DEPLOY_KEY_DEV environment variable (never in this file).
+stages:
+  - name: dev
+    tenant: your-tenant-id
+    deployKeyEnv: AUTESSA_DEPLOY_KEY_DEV

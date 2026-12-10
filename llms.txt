@@ -1,0 +1,27 @@
+# autessa-examples
+
+> Runnable examples that add Autessa features (AI Application Firewall, SecurePass redaction, Drive and table search, agent tools, approvals, attack simulation, synthetic data, evaluations, agents and the Autessa CDK) to agents built with LangGraph, Pipecat, LiveKit, the Vercel AI SDK, MCP, Spring AI, LiteLLM and GitHub Actions. Private preview. Every example runs in mock mode against a local stub (examples/_stub) without keys.
+
+Conventions: the Autessa key is read from AUTESSA_API_KEY and sent as-is in the Authorization header, with no "Bearer" prefix. The base URL is https://api.autessa.com; override it with AUTESSA_BASE_URL. Models are Anthropic (ANTHROPIC_API_KEY). Library versions are set in deps/versions.json.
+
+## Examples
+
+- [langgraph-support-agent](examples/langgraph-support-agent/README.md): Python, LangGraph on Anthropic. AutessaFirewallMiddleware, AutessaRetriever over a Drive folder, and an approval before a refund tool.
+- [langchain-shopping-agent](examples/langchain-shopping-agent/README.md): Python, LangChain on Anthropic. AutessaCardTools to ask to pay; code waits for the approval with AutessaCards.wait_for_decision, reads the card with card_details and fills a checkout with autessa.cards.playwright.fill_checkout.
+- [pipecat-payment-line](examples/pipecat-payment-line/README.md): Python, Pipecat voice bot taking a payment, run from a WAV file. Firewall processor, plus a SecurePass redaction processor (chunked upload, full-audio redaction at the end of the call). Optional Autessa phone transport.
+- [pipecat-shopping-agent](examples/pipecat-shopping-agent/README.md): Python, Pipecat voice bot on Anthropic. AutessaCardFunctions (request_purchase, check_payment_request) wait for a person's push approval; on_request hands approved requests to code that reads the card.
+- [livekit-clinic-assistant](examples/livekit-clinic-assistant/README.md): Python, LiveKit Agents. Firewall, plus a recorder sent to SecurePass with health-data redaction types.
+- [vercel-ai-chat](examples/vercel-ai-chat/README.md): TypeScript, Next.js and AI SDK 7 on Anthropic. autessaFirewall() middleware, and autessaTools() (drive_search, send_email).
+- [mcp-firewall-desktop](examples/mcp-firewall-desktop/README.md): TypeScript. Wraps any MCP server with @autessa/mcp-firewall; a poisoned tool definition is withheld from tools/list.
+- [spring-ai-bank-assistant](examples/spring-ai-bank-assistant/README.md): Java, Spring Boot and Spring AI ChatClient on Anthropic. Autessa firewall advisor and agent tools.
+- [litellm-gateway](examples/litellm-gateway/README.md): Docker Compose. LiteLLM proxy with autessa-litellm-guardrail.
+- [ci-eval-before-release](examples/ci-eval-before-release/README.md): GitHub workflow example plus a tiny HTTP agent. autessa-eval-action attacks an external target and fails a deliberately weak agent.
+- [cdk-tenant](examples/cdk-tenant/README.md): TypeScript and Java, built with the Autessa CDK (@autessa/cdk, com.autessa:autessa-cdk). Tables, an AutessaScript type and tool, an agent with a phone number, a secret by name, a React app, permissions, dev and prod stages, and the deploy action. The diff marks access that widens (WIDENS) and changes that cost money (WILL PURCHASE); deploy needs --allow-purchase for those.
+- [agent-in-code](examples/agent-in-code/README.md): TypeScript, Python and Java, with the Autessa CDK (npx autessa-cdk, autessa-cdk, mvn autessa-cdk:). An Agent with instructions, model, one Tool and a firewall policy (the shorthand firewall: {policy}); test offline with stubbed model turns, chat locally on Autessa's models (POST /clients/agents/model-turn), diff and deploy.
+- [synth-to-evals](examples/synth-to-evals/README.md): TypeScript and Python. Synth.generate rows, toEvalCases / to_eval_cases, an agent answers each question, Evals.grade each answer; exits 1 on a failure.
+- [redact-a-recording](examples/redact-a-recording/README.md): curl, Python, TypeScript and Java one-liners. SecurePass redaction of a synthetic WAV.
+
+## Shared
+
+- [Mock-mode stub](examples/_stub/README.md): a local stand-in for the Autessa and Anthropic APIs (Python standard library).
+- [Dependencies](deps/README.md): preview sources for the libraries, and how to switch to registry versions.
