@@ -220,7 +220,4 @@ The diff marks `ADOPT` and `DELETES DATA`. `deploy` exits 5 until you pass `--ad
 
 ## Versions
 
-`@autessa/cdk`, `@autessa/agents` and `@autessa/core` come from packed tarballs in [`../../../deps/js/`](../../../deps/js) until
-they are on npm; the app pins `react@19.3.1` and `vite@8.3.5`. See [`../../../deps/README.md`](../../../deps/README.md)
-to switch to registry versions. If you copy this project into your own repo, copy those tarballs too
-(or wait for the npm release) so `npm ci` works in CI.
+`@autessa/cdk`, `@autessa/agents` and `@autessa/core` come from npm; the app pins `react@19.3.1` and `vite@8.3.5`. The versions are set in [`../../../deps/versions.json`](../../../deps/versions.json).

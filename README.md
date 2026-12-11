@@ -64,9 +64,7 @@ need real keys to fully run.
 
 ## Install
 
-Nothing is on PyPI, npm or Maven Central yet, so every example gets the Autessa libraries from [`deps/`](deps). You need read access to the private repos: `gh auth login`, then `gh auth setup-git`. Java examples also need `./mvnw install -DskipTests` in a clone of `autessa-java` first.
-
-After release, put the published versions in `deps/versions.json` and run `python scripts/use-registry.py --check`, then `python scripts/use-registry.py`. [`deps/README.md`](deps/README.md) has the steps. Don't run it before release: the registry versions don't exist yet.
+Each example installs the Autessa libraries from PyPI, npm or Maven Central with its normal install command (`pip install -r requirements.txt`, `npm install`, `mvn`). The versions are set in one place, [`deps/versions.json`](deps/versions.json); [`deps/README.md`](deps/README.md) has the details.
 
 ## Keys
 
@@ -78,12 +76,9 @@ Each example has a `.env.example`. Copy it to `.env` and fill in:
 - `ANTHROPIC_API_KEY`: for the model. The examples use Claude; any model your framework supports works,
   because the Autessa features attach at the framework level.
 
-## Library versions during the preview
+## Library versions
 
-The libraries are not on the package registries yet, so the examples get them from [deps/](deps). It
-holds pinned git URLs for Python, packed builds for TypeScript, and one parent POM for Java. Changing
-[deps/versions.json](deps/versions.json) and running `python scripts/use-registry.py` moves every example to
-registry versions at once.
+The examples install the libraries from PyPI, npm and Maven Central. [deps/](deps) holds the version of each one: [deps/versions.json](deps/versions.json) is the one place to change, and `python scripts/use-registry.py` writes those versions into every example.
 
 ## License
 

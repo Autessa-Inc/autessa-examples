@@ -21,7 +21,7 @@ jobs:
       - name: Deploy the agent to staging
         run: ./scripts/deploy-staging.sh
 
-      - uses: Autessa-Inc/autessa-eval-action@dc7a6bc5e9e34d2c4091fe06bde89b6ec35dfcc8  # preview: pinned commit; use @v0 once released
+      - uses: Autessa-Inc/autessa-eval-action@v0
         with:
           api-key: ${{ secrets.AUTESSA_API_KEY }}
           # A firewall policy in ENFORCE mode with a BLOCK rule. Without one, attacks are only flagged and the block rate is 0.

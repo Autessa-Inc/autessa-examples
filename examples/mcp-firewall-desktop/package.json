@@ -12,9 +12,9 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@autessa/core": "file:../../deps/js/autessa-core-0.1.0.tgz",
-    "@autessa/firewall": "file:../../deps/js/autessa-firewall-0.1.0.tgz",
-    "@autessa/mcp-firewall": "file:../../deps/js/autessa-mcp-firewall-0.2.0.tgz",
+    "@autessa/core": "0.1.0",
+    "@autessa/firewall": "0.1.0",
+    "@autessa/mcp-firewall": "0.2.1",
     "@modelcontextprotocol/sdk": "1.32.2",
     "tsx": "4.23.15"
   },

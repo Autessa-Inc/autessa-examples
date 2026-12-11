@@ -157,5 +157,4 @@ It starts `autessa-litellm-guardrail` on a free port, posts the five cases, and 
 ## Versions
 
 LiteLLM `v1.110.2` (image tag pinned in `docker-compose.yml`), the version the guardrail service is tested with. The Autessa packages come
-from GitHub, pinned to a commit, in [`../../deps/python/autessa-litellm-guardrail.txt`](../../deps/python/autessa-litellm-guardrail.txt);
-see [`../../deps/README.md`](../../deps/README.md) to switch to registry versions.
+from PyPI, pinned in [`../../deps/python/autessa-litellm-guardrail.txt`](../../deps/python/autessa-litellm-guardrail.txt).

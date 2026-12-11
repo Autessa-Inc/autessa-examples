@@ -38,7 +38,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 24 }
       - run: npm ci   # autessa.config.ts needs @autessa/cdk installed
-      - uses: Autessa-Inc/autessa-deploy-action@9540f8ec026590b7ea84fad71814c6db887aa9d2  # preview; pinned by commit
+      - uses: Autessa-Inc/autessa-deploy-action@v0
         with:
           command: diff
           stages: dev,prod
@@ -58,7 +58,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 24 }
       - run: npm ci
-      - uses: Autessa-Inc/autessa-deploy-action@9540f8ec026590b7ea84fad71814c6db887aa9d2  # preview; pinned by commit
+      - uses: Autessa-Inc/autessa-deploy-action@v0
         with:
           command: deploy
           stages: dev
@@ -79,7 +79,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 24 }
       - run: npm ci
-      - uses: Autessa-Inc/autessa-deploy-action@9540f8ec026590b7ea84fad71814c6db887aa9d2  # preview; pinned by commit
+      - uses: Autessa-Inc/autessa-deploy-action@v0
         with:
           command: deploy
           stages: prod

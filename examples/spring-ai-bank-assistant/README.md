@@ -12,28 +12,15 @@ A member-support assistant for a bank: Spring Boot, a Spring AI `ChatClient`, Cl
 - A prompt-injection attempt is **blocked before it reaches the model**.
 - At startup, the firewall checks the tool definitions the model will see (`TOOL_DEFINITIONS`).
 
-## Run it (3 steps)
+## Run it (2 steps)
 
-1. Install the Autessa Java libraries once (not on Maven Central yet; see [deps/java/pom.xml](../../deps/java/pom.xml)):
-   ```bash
-   git clone https://github.com/Autessa-Inc/autessa-java && (cd autessa-java && ./mvnw install -DskipTests)
-   ```
-
-   On Windows (PowerShell):
-
-   ```powershell
-   git clone https://github.com/Autessa-Inc/autessa-java
-   Push-Location autessa-java
-   .\mvnw.cmd install -DskipTests
-   Pop-Location
-   ```
-2. Set your keys (`cp .env.example .env`, fill it in, then `set -a; . ./.env; set +a`). In PowerShell, copy it with
+1. Set your keys (`cp .env.example .env`, fill it in, then `set -a; . ./.env; set +a`). In PowerShell, copy it with
    `Copy-Item .env.example .env`, fill it in, then load it into this window:
 
    ```powershell
    Get-Content .env | Where-Object { $_ -match '^[A-Z_]+=' } | ForEach-Object { $name, $value = $_ -split '=', 2; Set-Item "Env:$name" $value }
    ```
-3. Start it and chat:
+2. Start it and chat:
    ```bash
    mvn spring-boot:run
    curl -s localhost:8080/chat -H 'X-Session-Id: s1' -d 'Look up account M-1001 and tell me the checking balance.'
