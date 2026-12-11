@@ -30,22 +30,9 @@ PowerShell splits an unquoted Maven option such as `-Dautessa.stage=dev` at the 
 - With both allows, `autessa-cdk:deploy` uploads the type and tool sources and the app bundle, applies the change, and waits for it.
 - A second `autessa-cdk:diff` finds nothing to change: deploys are matched on logical ids, so they are safe to repeat.
 
-## Run it (3 steps)
+## Run it (2 steps)
 
-1. Install the Autessa Java libraries once (not on Maven Central yet; see [deps/java/pom.xml](../../../deps/java/pom.xml)):
-   ```bash
-   git clone https://github.com/Autessa-Inc/autessa-java && (cd autessa-java && ./mvnw install -DskipTests)
-   ```
-
-   On Windows (PowerShell):
-
-   ```powershell
-   git clone https://github.com/Autessa-Inc/autessa-java
-   Push-Location autessa-java
-   .\mvnw.cmd install -DskipTests
-   Pop-Location
-   ```
-2. Put your company ids in [autessa.stages.yaml](autessa.stages.yaml) and export one deploy key per stage (a company admin creates them in Autessa):
+1. Put your company ids in [autessa.stages.yaml](autessa.stages.yaml) and export one deploy key per stage (a company admin creates them in Autessa):
    ```bash
    export AUTESSA_DEPLOY_KEY_DEV=...  AUTESSA_DEPLOY_KEY_PROD=...
    ```
@@ -56,7 +43,7 @@ PowerShell splits an unquoted Maven option such as `-Dautessa.stage=dev` at the 
    $env:AUTESSA_DEPLOY_KEY_DEV = "..."
    $env:AUTESSA_DEPLOY_KEY_PROD = "..."
    ```
-3. Preview, then deploy:
+2. Preview, then deploy:
    ```bash
    mvn autessa-cdk:diff   -Dautessa.stage=dev
    mvn autessa-cdk:deploy -Dautessa.stage=dev -Dautessa.allowWiden=true -Dautessa.allowPurchase=true

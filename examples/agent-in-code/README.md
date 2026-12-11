@@ -36,7 +36,7 @@ for `diff` and `deploy`.
 |---|---|
 | TypeScript | `npm install` (Node 20 or later) |
 | Python | `pip install -r requirements.txt` (Python 3.10 or later) |
-| Java | install `autessa-java` into your local Maven repository once (see [deps](../../deps/README.md)); Java 17 or later |
+| Java | `mvn` (Java 17 or later) |
 
 In Windows PowerShell, if `npm` or `npx` says running scripts is disabled, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned` first (it lasts for this window only).
 

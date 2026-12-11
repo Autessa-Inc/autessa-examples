@@ -147,4 +147,4 @@ Using the proxy from Claude Desktop or Claude Code needs `AUTESSA_API_KEY`. No A
 
 ## Library versions
 
-`@autessa/mcp-firewall`, `@autessa/firewall` and `@autessa/core` are installed from the tarballs in [`../../deps/js`](../../deps/js), and `overrides` makes the proxy use those same tarballs. To switch to npm versions, see [`deps/README.md`](../../deps/README.md).
+`@autessa/mcp-firewall`, `@autessa/firewall` and `@autessa/core` are installed from npm, and `overrides` makes the proxy use the same versions of the packages it depends on. The versions are set in [`deps/versions.json`](../../deps/versions.json).

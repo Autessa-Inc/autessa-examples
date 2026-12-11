@@ -1,5 +1,5 @@
 {
-  "_comment": "The one place that says which Autessa library versions the examples use. Run `python scripts/use-registry.py` once the libraries are on PyPI, npm and Maven Central.",
+  "_comment": "The one place that sets the Autessa library versions the examples use. Run `python scripts/use-registry.py` after changing a version here.",
   "python": {
     "autessa-core": "0.1.0",
     "autessa-firewall": "0.1.0",
@@ -39,8 +39,8 @@
     "@autessa/sdk": "0.1.0",
     "@autessa/cdk": "0.1.0",
     "@autessa/ai-sdk": "0.1.0",
-    "@autessa/mcp-firewall": "0.2.0",
-    "@autessa/mcp-tools": "0.1.0",
+    "@autessa/mcp-firewall": "0.2.1",
+    "@autessa/mcp-tools": "0.1.1",
     "@autessa/autessascript-types": "0.1.0"
   },
   "maven": {

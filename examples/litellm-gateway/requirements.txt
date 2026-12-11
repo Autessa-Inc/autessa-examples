@@ -1,2 +1,2 @@
-# The Autessa guardrail service (preview build from GitHub; see ../../deps/README.md)
+# The Autessa guardrail service (version set in ../../deps/versions.json)
 -r ../../deps/python/autessa-litellm-guardrail.txt

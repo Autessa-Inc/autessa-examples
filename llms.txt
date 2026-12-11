@@ -24,4 +24,4 @@ Conventions: the Autessa key is read from AUTESSA_API_KEY and sent as-is in the 
 ## Shared
 
 - [Mock-mode stub](examples/_stub/README.md): a local stand-in for the Autessa and Anthropic APIs (Python standard library).
-- [Dependencies](deps/README.md): preview sources for the libraries, and how to switch to registry versions.
+- [Dependencies](deps/README.md): where the Autessa library versions the examples use are set.

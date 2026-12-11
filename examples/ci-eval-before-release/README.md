@@ -70,7 +70,7 @@ and add `AUTESSA_API_KEY` as a repository secret.
 The workflow step ([`eval.yml.example`](eval.yml.example)):
 
 ```diff
-+      - uses: Autessa-Inc/autessa-eval-action@v0   # preview: pin a commit SHA until v0 is tagged
++      - uses: Autessa-Inc/autessa-eval-action@v0
 +        with:
 +          api-key: ${{ secrets.AUTESSA_API_KEY }}
 +          policy-name: strict
@@ -164,5 +164,5 @@ Both print `[mockrun] PASS`. **Needs real keys to fully run:** `AUTESSA_API_KEY`
 
 ## Versions
 
-`anthropic==2.5.0`; the Autessa firewall comes from GitHub, pinned to a commit
-([`../../deps/python/autessa-firewall.txt`](../../deps/python/autessa-firewall.txt)). The workflow pins the action to a commit; switch to `@v0` once it is tagged.
+`anthropic==2.5.0`; the Autessa firewall comes from PyPI, pinned
+([`../../deps/python/autessa-firewall.txt`](../../deps/python/autessa-firewall.txt)). The workflow uses the action at `@v0`.

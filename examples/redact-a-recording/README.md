@@ -169,6 +169,4 @@ out-of-credit account gets (the run then fails with the budget error). In PowerS
 
 ## Library versions
 
-The Autessa libraries are not on PyPI or npm yet. Python installs them from GitHub, pinned to a commit
-(`../../deps/python/`); TypeScript uses packed tarballs (`../../deps/js/`). See [`../../deps/README.md`](../../deps/README.md)
-to switch to registry versions.
+The Autessa libraries install from PyPI, npm and Maven Central. The versions are set in [`../../deps/versions.json`](../../deps/versions.json).

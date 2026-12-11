@@ -11,8 +11,8 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@autessa/core": "file:../../../deps/js/autessa-core-0.1.0.tgz",
-    "@autessa/redact": "file:../../../deps/js/autessa-redact-0.1.0.tgz"
+    "@autessa/core": "0.1.0",
+    "@autessa/redact": "0.1.0"
   },
   "overrides": {
     "@autessa/core": "$@autessa/core"
