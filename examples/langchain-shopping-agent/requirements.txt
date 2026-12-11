@@ -6,6 +6,5 @@ anthropic==2.5.0
 # Fills the demo checkout page. After installing, download a browser once: playwright install chromium
 playwright==1.58.0
 
-# Autessa: until the libraries are on PyPI, these lines install them from GitHub at a pinned commit.
-# To switch to registry versions later, see ../../deps/README.md (one place for every example).
+# Autessa: installed from PyPI. The versions are set in ../../deps/versions.json (one place for every example).
 -r ../../deps/python/langchain-autessa.txt

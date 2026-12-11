@@ -4,7 +4,6 @@ langgraph==1.2.20
 langchain-anthropic==1.7.10
 anthropic==2.5.0
 
-# Autessa: until the libraries are on PyPI, these lines install them from GitHub at a pinned commit.
-# To switch to registry versions later, see ../../deps/README.md (one place for every example).
+# Autessa: installed from PyPI. The versions are set in ../../deps/versions.json (one place for every example).
 -r ../../deps/python/langchain-autessa.txt
 -r ../../deps/python/autessa-approvals.txt

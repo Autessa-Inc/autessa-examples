@@ -143,4 +143,4 @@ The browser app (`npm run dev`) needs `AUTESSA_API_KEY` and `ANTHROPIC_API_KEY`.
 
 ## Library versions
 
-The Autessa packages are not on npm yet. `package.json` installs them from the tarballs in [`../../deps/js`](../../deps/js). The `overrides` block makes `@autessa/ai-sdk` use the same `@autessa/core` and `@autessa/firewall` tarballs. To switch to npm versions, see [`deps/README.md`](../../deps/README.md).
+`package.json` installs the Autessa packages from npm. The `overrides` block makes `@autessa/ai-sdk` use the same `@autessa/core` and `@autessa/firewall` versions. The versions are set in [`deps/versions.json`](../../deps/versions.json).

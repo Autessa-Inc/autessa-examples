@@ -1,3 +1,3 @@
-# pipecat-autessa-evals: Autessa preview build, pinned to a commit. See deps/README.md to switch to registry versions.
+# pipecat-autessa-evals: the version is set in deps/versions.json.
 -r autessa-evals.txt
-pipecat-autessa-evals @ git+https://github.com/Autessa-Inc/pipecat-autessa@48e4632a1db91236d44c2f78f7f79a15ccf13d84#subdirectory=packages/pipecat-autessa-evals
+pipecat-autessa-evals==0.1.0

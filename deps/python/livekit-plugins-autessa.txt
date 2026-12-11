@@ -1,6 +1,6 @@
-# livekit-plugins-autessa: Autessa preview build, pinned to a commit. See deps/README.md to switch to registry versions.
+# livekit-plugins-autessa: the version is set in deps/versions.json.
 -r autessa-firewall.txt
 -r autessa-redact.txt
 -r autessa-evals.txt
 -r autessa-cards.txt
-livekit-plugins-autessa @ git+https://github.com/Autessa-Inc/livekit-plugins-autessa@c2d0222dd03250c99a725233c829759b6295526c
+livekit-plugins-autessa==0.1.0

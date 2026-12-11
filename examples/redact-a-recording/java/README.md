@@ -4,23 +4,10 @@
 
 The Java version of [Redact a recording](../README.md): send `../sample.wav` to SecurePass, print where the card number was, and save the redacted audio.
 
-## Run it (3 steps)
+## Run it (2 steps)
 
-1. Install the Autessa Java libraries once (not on Maven Central yet; see [deps/java/pom.xml](../../../deps/java/pom.xml)):
-   ```bash
-   git clone https://github.com/Autessa-Inc/autessa-java && (cd autessa-java && ./mvnw install -DskipTests)
-   ```
-
-   On Windows (PowerShell):
-
-   ```powershell
-   git clone https://github.com/Autessa-Inc/autessa-java
-   Push-Location autessa-java
-   .\mvnw.cmd install -DskipTests
-   Pop-Location
-   ```
-2. `export AUTESSA_API_KEY="<keyId>:<secret>"` (PowerShell: `$env:AUTESSA_API_KEY = "<keyId>:<secret>"`)
-3. `mvn -q compile exec:java` (or `mvn -q compile exec:java -Dexec.args=your-call.wav`; in PowerShell, quote that option: `"-Dexec.args=your-call.wav"`)
+1. `export AUTESSA_API_KEY="<keyId>:<secret>"` (PowerShell: `$env:AUTESSA_API_KEY = "<keyId>:<secret>"`)
+2. `mvn -q compile exec:java` (or `mvn -q compile exec:java -Dexec.args=your-call.wav`; in PowerShell, quote that option: `"-Dexec.args=your-call.wav"`)
 
 Java 17+ and Maven 3.9+.
 
