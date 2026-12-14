@@ -1,8 +1,8 @@
 # autessa-examples
 
-**Keep the agent you already built. Add Autessa features to it in a few lines.**
+Production-ready examples of the Autessa platform: the official SDKs and integrations added to real agents in Python, Java and TypeScript.
 
-> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
+**Keep the agent you already built. Add Autessa features to it in a few lines.**
 
 **Docs:** https://docs.autessa.com
 

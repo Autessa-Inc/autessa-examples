@@ -4,8 +4,6 @@ Already route your models through a [LiteLLM](https://docs.litellm.ai) proxy? Ad
 Application Firewall as a guardrail: every prompt is checked before Claude sees it, and every reply
 before your user does. No change to your app code.
 
-> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
-
 ## What you'll see
 
 Two containers: LiteLLM (port 4000) in front of Claude, and the small Autessa guardrail service it
@@ -113,7 +111,7 @@ What each mode checks:
 
 | LiteLLM mode | Autessa check |
 |---|---|
-| `pre_call` | USER_INPUT on the newest user message; TOOL_DEFINITIONS when the request has `tools` (preview) |
+| `pre_call` | USER_INPUT on the newest user message; TOOL_DEFINITIONS when the request has `tools` |
 | `post_call` | FINAL_RESPONSE on the reply; TOOL_CALL on each tool call the model makes |
 
 `AUTESSA_POLICY_NAME` is the policy for every request; pick a different named policy per guardrail with

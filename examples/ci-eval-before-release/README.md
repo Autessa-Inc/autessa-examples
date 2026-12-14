@@ -4,8 +4,6 @@ Attack-test your agent on every pull request with the Autessa attack simulator, 
 when it lets too much through. Works with any agent you can reach over HTTP; this one is a tiny
 member-support bot on Claude.
 
-> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
-
 ## What you'll see
 
 The same agent, attacked twice with prompt injection, data-disclosure probes and social engineering:
@@ -95,7 +93,7 @@ And what makes the agent pass ([`agent.py`](agent.py)), two checks around the mo
 
 with `firewall = Firewall()` from `autessa.firewall`. Other inputs: `agent-id` (attack an Autessa agent
 instead), `policy-name`, `target-headers` (header name to the name of an Autessa Secret),
-`target-multi-turn`, `languages` (preview), `golden-conversations` with `min-grade-pass-rate`, and
+`target-multi-turn`, `languages`, `golden-conversations` with `min-grade-pass-rate`, and
 `comment-on-pr` (on by default: the scorecard is posted on the PR).
 
 ## Expected output
@@ -160,7 +158,7 @@ python ../_stub/mockrun.py --expect-output "RESULT: PASSED" -- python local_eval
 ```
 
 Both print `[mockrun] PASS`. **Needs real keys to fully run:** `AUTESSA_API_KEY` (the real simulator) and
-`ANTHROPIC_API_KEY` (the agent's model). Attacking your own endpoint (`target-url`) is a preview feature.
+`ANTHROPIC_API_KEY` (the agent's model).
 
 ## Versions
 

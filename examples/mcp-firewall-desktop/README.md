@@ -1,7 +1,5 @@
 # MCP firewall for Claude Desktop
 
-> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
-
 Put the Autessa AI Application Firewall in front of any MCP server, without changing the server. [`@autessa/mcp-firewall`](https://github.com/Autessa-Inc/autessa-mcp/tree/main/packages/mcp-firewall) is a proxy: your MCP client (Claude Desktop, Claude Code, or any other) talks to the proxy, and the proxy talks to the server.
 
 | Framework | Autessa features | Language |

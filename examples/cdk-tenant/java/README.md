@@ -1,7 +1,5 @@
 # Autessa CDK: a member-services tenant (Java)
 
-> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
-
 A whole Autessa tenant in one Java class: two tables, a shared AutessaScript type, a tool, an agent with a firewall policy and its own phone line, a secret referenced by name, a small React app, roles, grants, row-level security and an API key scope. The same project deploys to two stages, `dev` and `prod`, each its own tenant. Every diff marks changes that give someone more access with `WIDENS`, and changes that cost money with `WILL PURCHASE`.
 
 
