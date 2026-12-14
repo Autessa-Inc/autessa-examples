@@ -5,8 +5,6 @@ Firewall** (what the patient says, the agent's tools, and each reply before it i
 **SecurePass** redaction of health data from the **full** session recording: MRN, health plan ID,
 medication and more.
 
-> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
-
 ## What you'll see
 
 `python agent.py demo` runs a real `AgentSession` without a LiveKit server: the patient's three lines

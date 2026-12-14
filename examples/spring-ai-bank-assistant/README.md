@@ -1,7 +1,5 @@
 # Spring AI bank assistant
 
-> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
-
 A member-support assistant for a bank: Spring Boot, a Spring AI `ChatClient`, Claude on Anthropic. Autessa adds the AI Application Firewall (as a Spring AI advisor) and Autessa agent tools (account lookup, help-center search, SMS, email, approvals) with two dependencies and three lines.
 
 ## What you'll see

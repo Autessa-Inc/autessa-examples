@@ -1,7 +1,5 @@
 # Redact a recording (Java)
 
-> Uses early releases (0.x) of the Autessa libraries; APIs may change before 1.0.
-
 The Java version of [Redact a recording](../README.md): send `../sample.wav` to SecurePass, print where the card number was, and save the redacted audio.
 
 ## Run it (2 steps)
