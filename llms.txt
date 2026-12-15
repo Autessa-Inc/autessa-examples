@@ -4,6 +4,10 @@
 
 Conventions: the Autessa key is read from AUTESSA_API_KEY and sent as-is in the Authorization header, with no "Bearer" prefix. The base URL is https://api.autessa.com; override it with AUTESSA_BASE_URL. Models are Anthropic (ANTHROPIC_API_KEY). Library versions are set in deps/versions.json.
 
+Install the libraries the examples use: Python `pip install autessa-sdk` (or one feature, e.g. autessa-firewall); TypeScript `npm install @autessa/ai-sdk @autessa/redact @autessa/mcp-firewall @autessa/cdk`; Java `com.autessa:autessa-bom` plus features.
+
+Site: https://autessa-inc.github.io/autessa-examples/
+
 ## Examples
 
 - [langgraph-support-agent](examples/langgraph-support-agent/README.md): Python, LangGraph on Anthropic. AutessaFirewallMiddleware, AutessaRetriever over a Drive folder, and an approval before a refund tool.
@@ -25,3 +29,13 @@ Conventions: the Autessa key is read from AUTESSA_API_KEY and sent as-is in the 
 
 - [Mock-mode stub](examples/_stub/README.md): a local stand-in for the Autessa and Anthropic APIs (Python standard library).
 - [Dependencies](deps/README.md): where the Autessa library versions the examples use are set.
+
+## Related
+- All Autessa open source: https://autessa-inc.github.io/ (llms.txt: https://autessa-inc.github.io/llms.txt)
+- Python SDK: https://github.com/Autessa-Inc/autessa-python (pip install autessa-sdk)
+- Java SDK: https://github.com/Autessa-Inc/autessa-java (com.autessa:autessa-sdk)
+- TypeScript SDK: https://github.com/Autessa-Inc/autessa-js (npm install @autessa/sdk)
+- Autessa CDK (infrastructure as code): pip install autessa-cdk; npm install @autessa/cdk; com.autessa:autessa-cdk with the Maven plugin or Gradle plugin com.autessa.cdk
+- Integrations: langchain-autessa, pipecat-autessa, livekit-plugins-autessa, autessa-litellm-guardrail, autessa-ai-sdk, autessa-mcp
+- GitHub Actions: autessa-deploy-action, autessa-eval-action
+- Examples: https://github.com/Autessa-Inc/autessa-examples

@@ -70,7 +70,7 @@ Put the firewall command first and the server you already run after `--`. In Cla
   }
 ```
 
-Until @autessa/mcp-firewall is on npm, use the copy this example installs instead:
+To use the copy this example installs instead of the one from npm:
 `"command": "node", "args": ["/path/to/examples/mcp-firewall-desktop/node_modules/@autessa/mcp-firewall/dist/cli.js", "--", "npx", "tsx", "/path/to/.../src/notes-server.ts"]`.
 
 Claude Code:
