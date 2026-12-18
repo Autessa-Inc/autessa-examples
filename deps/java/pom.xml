@@ -5,14 +5,9 @@
 
   The one parent POM for every Java example. It pins the versions the examples use.
 
-  Until the Autessa libraries are on Maven Central, install
-  them into your local Maven repository once:
-
-      git clone https://github.com/Autessa-Inc/autessa-java
-      cd autessa-java && ./mvnw install -DskipTests
-
-  When they are published, run `python scripts/use-registry.py` (it rewrites autessa.version
-  below from deps/versions.json); nothing else changes.
+  The Autessa libraries come from Maven Central: the parent imports com.autessa:autessa-bom.
+  To change their version, edit deps/versions.json and run `python scripts/use-registry.py`;
+  it rewrites autessa.version below.
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -26,7 +21,7 @@
   <name>Autessa examples: shared versions</name>
 
   <properties>
-    <autessa.version>0.1.0</autessa.version>
+    <autessa.version>0.2.1</autessa.version>
     <spring-boot.version>3.5.16</spring-boot.version>
     <!-- Security fixes newer than the ones Spring Boot 3.5.16 manages. This POM imports Boot's BOM
          (it does not inherit from spring-boot-starter-parent), so these are used in the entries below. -->

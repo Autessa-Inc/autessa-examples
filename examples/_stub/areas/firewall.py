@@ -12,14 +12,21 @@ each adapter react:
   (a definition that changes after it was first seen -> DEFINITION_CHANGED)
 
 Set STUB_FIREWALL_MODE=monitor to answer with enforced=false (monitor mode).
+
+The SDKs turn each conversation id into a signed session id with /clients/aaf/session/start first (unless
+AUTESSA_SESSION_SECRET is set). The stub answers with an id in the real format that is the same for the
+same conversation; it signs nothing and checks no signature.
 """
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import os
 import threading
+import time
+from datetime import datetime, timedelta, timezone
 
 from common import _SSN, Reply, Request, as_text, find_cards, find_injection, mask_cards, new_id, ok
 
@@ -95,6 +102,25 @@ def _definitions(body: dict) -> dict:
     return _verdict("ALLOW", [], [])
 
 
+def _b64(data: bytes) -> str:
+    return base64.urlsafe_b64encode(data).decode().rstrip("=")
+
+
+def session_start(req: Request) -> Reply:
+    body = req.json()
+    conversation = str(body.get("conversationId") or "")
+    if not conversation:
+        return Reply(400, {"errors": ["conversationId is required."]}, note="400")
+    environment = str(body.get("environment") or "PRODUCTION")
+    rid = _b64(hashlib.sha256(f"{environment}:{conversation}".encode()).digest()[:16])
+    issued = int(time.time())
+    sig = _b64(hashlib.sha256(f"stub:{rid}:{issued}:{body.get('subjectId') or ''}".encode()).digest())
+    ends = datetime.now(timezone.utc) + timedelta(days=8)
+    subject = f" subject={body['subjectId']}" if body.get("subjectId") else ""
+    answer = {"sessionId": f"aafs1.stubkey00000.{rid}.{issued}.{sig}", "expiresAt": ends.isoformat().replace("+00:00", "Z")}
+    return ok(answer, f"session for {conversation}{subject}")
+
+
 def inspect(req: Request) -> Reply:
     body = req.json()
     phase = str(body.get("phase") or "")
@@ -138,6 +164,7 @@ def events(req: Request) -> Reply:
 
 
 ROUTES = [
+    ("POST", r"/clients/aaf/session/start", session_start),
     ("POST", r"/clients/aaf/inspect", inspect),
     ("POST", r"/clients/aaf/voice/score", voice_score),
     ("POST", r"/clients/aaf/challenge/start", challenge_start),

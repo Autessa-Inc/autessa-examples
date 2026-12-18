@@ -42,13 +42,6 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: maven
-      # Until the Autessa libraries are on Maven Central:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          repository: Autessa-Inc/autessa-java
-          path: .autessa-java
-          token: ${{ secrets.AUTESSA_LIBS_TOKEN }}
-      - run: (cd .autessa-java && ./mvnw -q install -DskipTests)
       - name: Preview (diff)
         run: |
           mvn -B autessa-cdk:diff -Dautessa.stage=dev
@@ -71,13 +64,6 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: maven
-      # Until the Autessa libraries are on Maven Central:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          repository: Autessa-Inc/autessa-java
-          path: .autessa-java
-          token: ${{ secrets.AUTESSA_LIBS_TOKEN }}
-      - run: (cd .autessa-java && ./mvnw -q install -DskipTests)
       # Access changes and the member-line purchase were reviewed in the PR diff.
       - run: mvn -B autessa-cdk:deploy -Dautessa.stage=dev -Dautessa.allowWiden=true -Dautessa.allowPurchase=true
 
@@ -97,12 +83,5 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: maven
-      # Until the Autessa libraries are on Maven Central:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          repository: Autessa-Inc/autessa-java
-          path: .autessa-java
-          token: ${{ secrets.AUTESSA_LIBS_TOKEN }}
-      - run: (cd .autessa-java && ./mvnw -q install -DskipTests)
       # Only dev sets allowPhonePurchase: true, so prod never buys a number.
       - run: mvn -B autessa-cdk:deploy -Dautessa.stage=prod -Dautessa.allowWiden=true

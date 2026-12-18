@@ -29,7 +29,6 @@ poisoned tool definition (pre_call with tools)   -> {"action": "BLOCKED", "block
    Set `AUTESSA_POLICY_NAME` to a firewall policy in `ENFORCE` mode with a rule that blocks prompt injection
    (create it under AI Application Firewall). A new company has no enforcing policy, so without it every case
    answers `{"action": "NONE"}`: the firewall only flags.
-   `GITHUB_TOKEN` is optional: set it only if GitHub rate-limits the build (used once at build time).
 
 2. **Start it:**
 

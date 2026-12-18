@@ -12,9 +12,9 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@autessa/core": "0.1.0",
-    "@autessa/evals": "0.1.0",
-    "@autessa/synth": "0.1.0"
+    "@autessa/core": "0.2.1",
+    "@autessa/evals": "0.2.1",
+    "@autessa/synth": "0.2.1"
   },
   "overrides": {
     "@autessa/core": "$@autessa/core"

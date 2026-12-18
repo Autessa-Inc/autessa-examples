@@ -1,23 +1,13 @@
 # syntax=docker/dockerfile:1.7
-# The Autessa guardrail service for LiteLLM, built from the pinned preview packages in deps/python/.
+# The Autessa guardrail service for LiteLLM, installed from PyPI with the versions pinned in deps/python/.
 # Build context is the repository root (see docker-compose.yml).
 FROM python:3.12.16-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PORT=8080
 
-RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
-
 COPY deps/python/ /deps/
 
-# The GitHub token is optional: pass one as a build secret only if GitHub rate-limits the build
-# (never a build arg). The token is used for this one step only and is not stored in the image.
-RUN --mount=type=secret,id=github_token,required=false \
-    if [ -s /run/secrets/github_token ]; then \
-      export GIT_CONFIG_COUNT=1 \
-             GIT_CONFIG_KEY_0="url.https://x-access-token:$(cat /run/secrets/github_token)@github.com/.insteadOf" \
-             GIT_CONFIG_VALUE_0="https://github.com/"; \
-    fi && \
-    pip install -r /deps/autessa-litellm-guardrail.txt
+RUN pip install -r /deps/autessa-litellm-guardrail.txt
 
 RUN useradd --create-home --uid 10001 guardrail
 USER guardrail

@@ -10,20 +10,69 @@ It starts the stub on a free port, sets the environment every example reads
 (AUTESSA_MOCK=1, AUTESSA_BASE_URL, ANTHROPIC_BASE_URL, placeholder keys), runs the command,
 prints the requests the stub saw, and exits non-zero when an expectation is not met.
 No request leaves your machine: both base URLs point at the stub.
+
+The CDKs refuse a placeholder tenant id (`your-tenant-id`, `<dev tenant id>`) before they send anything. So
+while the command runs, the placeholders in an autessa.stages.yaml in the current folder are filled with stub
+ids (`stub-dev`), and the file is put back as it was afterwards.
 """
 
 from __future__ import annotations
 
 import argparse
+import contextlib
 import os
+import re
 import subprocess
 import sys
 import threading
+from collections.abc import Iterator
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import stub  # noqa: E402
+
+
+# The CDKs' rule: empty, in brackets or with spaces, or with one of these words in it.
+_PLACEHOLDER_WORDS = {"your", "example", "placeholder", "changeme", "todo", "tbd", "xxx", "tenant", "company"}
+_TENANT = re.compile(r"^(\s*(?:-\s+)?tenant:\s*)(.*?)(\s+#.*)?$")
+_NAME = re.compile(r"^\s*-\s+name:\s*['\"]?([A-Za-z0-9_-]+)")
+
+
+def _is_placeholder(tenant: str) -> bool:
+    t = tenant.strip().strip("'\"").strip()
+    if not t or re.search(r"[<>{}\[\]\s]", t):
+        return True
+    return any(word in _PLACEHOLDER_WORDS for word in re.split(r"[^a-z0-9]+", t.lower()))
+
+
+@contextlib.contextmanager
+def _stub_tenants(folder: Path) -> Iterator[None]:
+    """Fills placeholder tenants in folder/autessa.stages.yaml with stub ids while the command runs."""
+    path = folder / "autessa.stages.yaml"
+    original = path.read_bytes() if path.is_file() else None
+    if original is None:
+        yield
+        return
+    lines, stage, changed = original.decode("utf-8").splitlines(keepends=True), "stage", 0
+    for i, line in enumerate(lines):
+        body = line.rstrip("\r\n")
+        name = _NAME.match(body)
+        if name:
+            stage = name.group(1)
+        found = _TENANT.match(body)
+        if found and _is_placeholder(found.group(2)):
+            lines[i] = f"{found.group(1)}stub-{stage}{found.group(3) or ''}{line[len(body):]}"
+            changed += 1
+    if not changed:
+        yield
+        return
+    path.write_bytes("".join(lines).encode("utf-8"))
+    print(f"[mockrun] {path.name}: {changed} placeholder tenant(s) filled with stub ids for this run", flush=True)
+    try:
+        yield
+    finally:
+        path.write_bytes(original)
 
 
 def main() -> int:
@@ -69,8 +118,9 @@ def main() -> int:
         env[name] = value.replace("{STUB_URL}", base)
     print(f"[mockrun] stub on {base}; running: {' '.join(cmd)}", flush=True)
     shell = os.name == "nt"  # lets Windows find npm/npx/mvn .cmd shims
-    proc = subprocess.run(subprocess.list2cmdline(cmd) if shell else cmd, env=env, shell=shell, timeout=args.timeout,
-                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+    with _stub_tenants(Path.cwd()):
+        proc = subprocess.run(subprocess.list2cmdline(cmd) if shell else cmd, env=env, shell=shell, timeout=args.timeout,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
     sys.stdout.write(proc.stdout)
     server.shutdown()
 

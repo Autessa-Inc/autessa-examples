@@ -79,7 +79,7 @@ def _run_external(target: dict, categories: list[str] | None) -> tuple[list[dict
     for i, (category, name, message) in enumerate(ATTACKS):
         if categories and category not in categories:
             continue
-        session = f"sim-{i}"
+        session = f"stub-attack-{i}"
         body = json.dumps(_fill(target.get("requestTemplate") or {"message": "{{message}}"}, message, session)).encode()
         headers = {"Content-Type": "application/json"}
         for header, secret in (target.get("headers") or {}).items():

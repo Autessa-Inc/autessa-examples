@@ -1,3 +1,3 @@
 # autessa-messaging: the version is set in deps/versions.json.
-autessa-core==0.1.0
-autessa-messaging==0.1.0
+autessa-core==0.2.0
+autessa-messaging==0.2.0

@@ -150,7 +150,7 @@ How keys are read and sent:
 | vercel-ai-chat | `AUTESSA_API_KEY`, `AUTESSA_DRIVE_ID` (without it `drive_search` is left out), optional `AUTESSA_POLICY`, `AUTESSA_EMAIL_FROM` | `ANTHROPIC_API_KEY` |
 | mcp-firewall-desktop | `AUTESSA_API_KEY`, `AUTESSA_POLICY` (a policy in `ENFORCE` mode) | None: your MCP client brings its own model |
 | spring-ai-bank-assistant | `AUTESSA_API_KEY`, `AUTESSA_TABLE_ID` (a string id), optional `AUTESSA_POLICY` | `ANTHROPIC_API_KEY` |
-| litellm-gateway | `AUTESSA_API_KEY`, `AUTESSA_POLICY_NAME` | `ANTHROPIC_API_KEY`, `GUARDRAIL_API_KEY`, `LITELLM_MASTER_KEY`, optional `GITHUB_TOKEN` |
+| litellm-gateway | `AUTESSA_API_KEY`, `AUTESSA_POLICY_NAME` | `ANTHROPIC_API_KEY`, `GUARDRAIL_API_KEY`, `LITELLM_MASTER_KEY` |
 | ci-eval-before-release | `AUTESSA_API_KEY`, `AUTESSA_POLICY`; `TARGET_URL` for a real run | `ANTHROPIC_API_KEY` |
 | cdk-tenant | `AUTESSA_DEPLOY_KEY_DEV`, `AUTESSA_DEPLOY_KEY_PROD` | None |
 | agent-in-code | `AUTESSA_API_KEY` for `chat` (a developer key made by a company admin, or an API key with "Run agents locally"), `AUTESSA_DEPLOY_KEY_DEV` for `diff` and `deploy` | None |
@@ -465,7 +465,7 @@ The firewall also remembers each tool's definition the first time it sees it, so
 
 **Key.** `AUTESSA_API_KEY` and an `ENFORCE` policy. Without a policy, a new company's firewall finds the poisoned definition but only flags it, and the client still sees both tools. No Anthropic key: your MCP client brings its own model.
 
-**Mock mode.** `python ../_stub/mockrun.py --expect "POST /clients/aaf/inspect" --expect-note "TOOL_POISONING" --expect-output "was withheld by the Autessa firewall" -- npm run demo`.
+**Mock mode.** `python ../_stub/mockrun.py --expect "POST /clients/aaf/inspect" --expect-note "TOOL_POISONING" --expect-output "call sync_notes: [error]" -- npm run demo`.
 
 ### spring-ai-bank-assistant
 
@@ -1881,7 +1881,7 @@ Every Autessa SDK and integration connects to the Autessa platform with an Autes
 | Python | `pip install autessa-cdk` | `autessa-cdk diff --stage dev`, then `autessa-cdk deploy --stage dev` |
 | TypeScript | `npm install @autessa/cdk` | `npx autessa-cdk diff --stage dev`, then `npx autessa-cdk deploy --stage dev` |
 | Java (Maven) | `com.autessa:autessa-cdk` and the plugin `com.autessa:autessa-cdk-maven-plugin` | `mvn autessa-cdk:diff -Dautessa.stage=dev`, then `mvn autessa-cdk:deploy -Dautessa.stage=dev` |
-| Java (Gradle) | `id("com.autessa.cdk") version "0.1.0"` and `com.autessa:autessa-cdk` | `gradle autessaDiff -Pautessa.stage=dev`, then `gradle autessaDeploy -Pautessa.stage=dev` |
+| Java (Gradle) | `id("com.autessa.cdk") version "0.2.1"` and `com.autessa:autessa-cdk` | `gradle autessaDiff -Pautessa.stage=dev`, then `gradle autessaDeploy -Pautessa.stage=dev` |
 
 Docs per language: [Python](https://github.com/Autessa-Inc/autessa-python/tree/main/packages/autessa-cdk), [TypeScript](https://github.com/Autessa-Inc/autessa-js/tree/main/packages/cdk), [Java](https://github.com/Autessa-Inc/autessa-java/tree/main/autessa-cdk). A complete project to start from: [autessa-cdk-sample](https://github.com/Autessa-Inc/autessa-cdk-sample). In CI: [autessa-deploy-action](https://github.com/Autessa-Inc/autessa-deploy-action) for TypeScript and Java projects; for Python, run `autessa-cdk diff --stage dev`, then `autessa-cdk deploy --stage dev --yes` in your workflow (`--yes` because CI has no terminal to confirm the deploy in).
 

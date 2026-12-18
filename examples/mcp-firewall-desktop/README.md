@@ -123,7 +123,7 @@ The local stub in [`../_stub`](../_stub) plays the Autessa API, so nothing leave
 python ../_stub/mockrun.py \
   --expect "POST /clients/aaf/inspect" \
   --expect-note "TOOL_POISONING" \
-  --expect-output "was withheld by the Autessa firewall" \
+  --expect-output "call sync_notes: [error]" \
   -- npm run demo
 ```
 
@@ -133,7 +133,7 @@ On Windows (PowerShell):
 python ..\_stub\mockrun.py `
   --expect "POST /clients/aaf/inspect" `
   --expect-note "TOOL_POISONING" `
-  --expect-output "was withheld by the Autessa firewall" `
+  --expect-output "call sync_notes: [error]" `
   -- npm run demo
 ```
 

@@ -1,13 +1,13 @@
 # autessa-sdk: the version is set in deps/versions.json.
-autessa-core==0.1.0
-autessa-firewall==0.1.0
-autessa-redact==0.1.0
-autessa-rag==0.1.0
-autessa-messaging==0.1.0
-autessa-phone==0.1.0
-autessa-evals==0.1.0
-autessa-approvals==0.1.0
-autessa-agents==0.1.0
-autessa-synth==0.1.0
-autessa-cards==0.1.0
-autessa-sdk==0.1.0
+autessa-core==0.2.0
+autessa-firewall==0.2.0
+autessa-redact==0.2.0
+autessa-rag==0.2.0
+autessa-messaging==0.2.0
+autessa-phone==0.2.0
+autessa-evals==0.2.0
+autessa-approvals==0.2.0
+autessa-agents==0.2.0
+autessa-synth==0.2.0
+autessa-cards==0.2.0
+autessa-sdk==0.2.0

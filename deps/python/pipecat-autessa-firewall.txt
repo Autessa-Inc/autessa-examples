@@ -1,3 +1,3 @@
 # pipecat-autessa-firewall: the version is set in deps/versions.json.
 -r autessa-firewall.txt
-pipecat-autessa-firewall==0.1.0
+pipecat-autessa-firewall==0.2.0

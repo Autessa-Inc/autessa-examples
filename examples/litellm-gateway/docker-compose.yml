@@ -21,14 +21,9 @@ services:
     build:
       context: ../..
       dockerfile: examples/litellm-gateway/guardrail.Dockerfile
-      secrets: [github_token]
     environment:
       AUTESSA_API_KEY: ${AUTESSA_API_KEY:?set AUTESSA_API_KEY in .env}
       GUARDRAIL_API_KEY: ${GUARDRAIL_API_KEY:?set GUARDRAIL_API_KEY in .env}
       AUTESSA_BASE_URL: ${AUTESSA_BASE_URL:-https://api.autessa.com}
       AUTESSA_POLICY_NAME: ${AUTESSA_POLICY_NAME:-}
     expose: ["8080"]
-
-secrets:
-  github_token:
-    environment: GITHUB_TOKEN
