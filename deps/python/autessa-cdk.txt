@@ -1,4 +1,4 @@
 # autessa-cdk: the version is set in deps/versions.json.
-autessa-core==0.2.0
-autessa-agents==0.2.0
-autessa-cdk==0.2.0
+autessa-core==0.2.1
+autessa-agents==0.2.1
+autessa-cdk==0.2.1

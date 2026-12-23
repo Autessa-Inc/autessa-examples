@@ -12,8 +12,8 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@autessa/core": "0.2.1",
-    "@autessa/firewall": "0.2.1",
+    "@autessa/core": "0.2.2",
+    "@autessa/firewall": "0.2.2",
     "@autessa/mcp-firewall": "0.3.0",
     "@modelcontextprotocol/sdk": "1.32.2",
     "tsx": "4.23.15"

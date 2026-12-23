@@ -15,10 +15,10 @@
     "diff:prod": "autessa-cdk diff --stage prod"
   },
   "devDependencies": {
-    "@autessa/agents": "0.2.1",
-    "@autessa/autessascript-types": "0.2.1",
-    "@autessa/cdk": "0.2.1",
-    "@autessa/core": "0.2.1",
+    "@autessa/agents": "0.2.2",
+    "@autessa/autessascript-types": "0.2.2",
+    "@autessa/cdk": "0.2.2",
+    "@autessa/core": "0.2.2",
     "typescript": "5.9.3"
   },
   "overrides": {

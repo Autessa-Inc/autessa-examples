@@ -3,4 +3,4 @@
 -r autessa-redact.txt
 -r autessa-evals.txt
 -r autessa-cards.txt
-livekit-plugins-autessa==0.2.0
+livekit-plugins-autessa==0.2.1
