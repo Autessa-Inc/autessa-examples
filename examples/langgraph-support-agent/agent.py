@@ -79,9 +79,8 @@ def make_agent(customer_id: str):
             "You are a support agent for an online store. Answer from the policies (use search_policies). "
             "Use issue_refund when the customer asks for a refund."
         ),
-        middleware=[AutessaFirewallMiddleware(subject_id=customer_id,
-                                              policy_name=os.environ.get("AUTESSA_POLICY") or None,
-                                              on_verdict=show_verdict)],  # Autessa
+        # Autessa: the firewall of the external agent in AUTESSA_FIREWALL_ID.
+        middleware=[AutessaFirewallMiddleware(subject_id=customer_id, on_verdict=show_verdict)],
         checkpointer=InMemorySaver(),
     )
 

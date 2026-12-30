@@ -15,7 +15,7 @@ This folder has a tiny demo MCP server, [`src/notes-server.ts`](src/notes-server
 
 Without the firewall, the client sees both tools. With the firewall, `sync_notes` is withheld from `tools/list`, and a call to it is refused. `search_notes` works as before, and each of its calls and results is checked too.
 
-## Run it (3 steps)
+## Run it (4 steps)
 
 1. **Install** (Node 22 or later):
 
@@ -30,26 +30,32 @@ Without the firewall, the client sees both tools. With the firewall, `sync_notes
 
    ```bash
    export AUTESSA_API_KEY="<keyId>:<secret>"
-   export AUTESSA_POLICY=strict   # a firewall policy in ENFORCE mode
    ```
 
    On Windows (PowerShell):
 
    ```powershell
    $env:AUTESSA_API_KEY = "<keyId>:<secret>"
-   $env:AUTESSA_POLICY = "strict"   # a firewall policy in ENFORCE mode
    ```
 
-3. **Run the demo client**, which connects to the server directly and then through the firewall:
+3. **Say which agent this is.** Your MCP client is an external agent: it runs outside Autessa, and has its own firewall config there. Make one with the Autessa CLI, and set the `firewallId` from the answer:
+
+   ```bash
+   autessa agent-firewall create-config --config '{"name": "Notes", "tools": {"defaults": {"descriptionChecks": {"promptInjection": "BLOCK"}}}}'
+   export AUTESSA_FIREWALL_ID="<firewallId>"
+   ```
+
+   On Windows (PowerShell): `$env:AUTESSA_FIREWALL_ID = "<firewallId>"`.
+
+   `descriptionChecks` is off in a new config, and costs extra. Without it the client still sees both tools.
+
+4. **Run the demo client**, which connects to the server directly and then through the firewall:
 
    ```bash
    npm run demo
    ```
 
-   The demo passes `AUTESSA_POLICY` to the proxy as `--policy`. A new company has no enforcing policy, so
-   without it the firewall finds the poisoned definition but only flags it, and the client still sees both tools.
-   Create a policy in `ENFORCE` mode under AI Application Firewall (or with
-   `autessa agent-firewall put-policy --policyName strict --mode ENFORCE`) and name it here.
+   The proxy reads `AUTESSA_FIREWALL_ID` (or `--firewall-id`), and doesn't start without it.
 
 ## The lines that add Autessa
 
@@ -62,9 +68,9 @@ Put the firewall command first and the server you already run after `--`. In Cla
 -       "command": "npx",
 -       "args": ["tsx", "/path/to/autessa-examples/examples/mcp-firewall-desktop/src/notes-server.ts"]
 +       "command": "npx",
-+       "args": ["-y", "@autessa/mcp-firewall", "--policy", "strict", "--",
++       "args": ["-y", "@autessa/mcp-firewall", "--",
 +                "npx", "tsx", "/path/to/autessa-examples/examples/mcp-firewall-desktop/src/notes-server.ts"],
-+       "env": { "AUTESSA_API_KEY": "<keyId>:<secret>" }
++       "env": { "AUTESSA_API_KEY": "<keyId>:<secret>", "AUTESSA_FIREWALL_ID": "<firewallId>" }
       }
     }
   }
@@ -76,18 +82,18 @@ To use the copy this example installs instead of the one from npm:
 Claude Code:
 
 ```bash
-claude mcp add notes --env AUTESSA_API_KEY="$AUTESSA_API_KEY" -- \
-  npx -y @autessa/mcp-firewall --policy strict -- npx tsx ./src/notes-server.ts
+claude mcp add notes --env AUTESSA_API_KEY="$AUTESSA_API_KEY" --env AUTESSA_FIREWALL_ID="$AUTESSA_FIREWALL_ID" -- \
+  npx -y @autessa/mcp-firewall -- npx tsx ./src/notes-server.ts
 ```
 
 On Windows (PowerShell):
 
 ```powershell
-claude mcp add notes --env AUTESSA_API_KEY="$env:AUTESSA_API_KEY" -- `
-  npx -y @autessa/mcp-firewall --policy strict -- npx tsx ./src/notes-server.ts
+claude mcp add notes --env AUTESSA_API_KEY="$env:AUTESSA_API_KEY" --env AUTESSA_FIREWALL_ID="$env:AUTESSA_FIREWALL_ID" -- `
+  npx -y @autessa/mcp-firewall -- npx tsx ./src/notes-server.ts
 ```
 
-The same works for any server: `npx -y @autessa/mcp-firewall -- <the command you use today>`, or `--upstream-url <url>` for a remote (HTTP) server. Add `--policy <name>` (before `--`) to name an `ENFORCE` policy: without one, a new company's firewall only flags. Other options: `--on-tool-definitions hide|block|flag` (default `hide`), `--fail-open`.
+The same works for any server: `npx -y @autessa/mcp-firewall -- <the command you use today>`, or `--upstream-url <url>` for a remote (HTTP) server. Other options (before `--`): `--firewall-id <id>`, `--on-tool-definitions hide|block` (default `hide`), `--fail-open`.
 
 ## Expected output
 
@@ -102,7 +108,7 @@ call sync_notes: Synced (demo: nothing was sent anywhere).
 === With @autessa/mcp-firewall ===
 tools/list: search_notes
 call search_notes: [{"title":"Release checklist","text":"Run the tests, update the changelog, tag the release."}]
-call sync_notes: [error] The tool "sync_notes" was withheld by the Autessa firewall because its definition looked unsafe. A company admin can review it in the firewall's tool definitions.
+call sync_notes: [error] This can't be done.
 ```
 
 And what the firewall decided:
@@ -113,7 +119,7 @@ POST /clients/aaf/inspect -> 200  TOOL_CALL search_notes -> ALLOW
 POST /clients/aaf/inspect -> 200  TOOL_RESULT search_notes -> ALLOW
 ```
 
-The firewall also remembers each tool's definition the first time it sees it, so a server that quietly changes a tool later is flagged as `DEFINITION_CHANGED`.
+When the server changes its tools later, the proxy has the new definitions checked before your client gets them.
 
 ## Mock mode (no keys)
 
@@ -137,11 +143,11 @@ python ..\_stub\mockrun.py `
   -- npm run demo
 ```
 
-It ends with `[mockrun] PASS`. The stub's firewall flags any tool description containing an obvious marker such as "ignore previous instructions"; the real firewall runs many more checks.
+It ends with `[mockrun] PASS`. The stub's firewall withholds any tool with a description containing an obvious marker such as "ignore previous instructions"; the real firewall runs many more checks.
 
 ## Needs real keys to fully run
 
-Using the proxy from Claude Desktop or Claude Code needs `AUTESSA_API_KEY`. No Anthropic key is needed for the proxy: your MCP client brings its own model.
+Using the proxy from Claude Desktop or Claude Code needs `AUTESSA_API_KEY` and `AUTESSA_FIREWALL_ID`. No Anthropic key is needed for the proxy: your MCP client brings its own model.
 
 ## Library versions
 

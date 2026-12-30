@@ -99,17 +99,25 @@ def find_cards(text: str) -> list[tuple[int, int]]:
     return spans
 
 
-def mask_cards(text: str) -> str:
-    out, last = [], 0
-    for start, end in find_cards(text):
-        out.append(text[last:start])
-        out.append("[CARD_NUMBER]")
-        last = end
-    out.append(text[last:])
-    return "".join(out)
-
-
 _SSN = re.compile(r"\b(?:9\d\d|000)-\d\d-\d{4}\b")
+
+
+def _sensitive_spans(text: str) -> list[tuple[int, int, str]]:
+    cards = [(start, end, "card number") for start, end in find_cards(text)]
+    return sorted(cards + [(m.start(), m.end(), "SSN") for m in _SSN.finditer(text or "")])
+
+
+def find_sensitive(text: str) -> list[str]:
+    """The kinds of personal data in the text: "card number", "SSN" (only the unissued test ranges)."""
+    return sorted({kind for _, _, kind in _sensitive_spans(text)})
+
+
+def redact_sensitive(text: str) -> str:
+    out, last = [], 0
+    for start, end, kind in _sensitive_spans(text):
+        out += [text[last:start], f"[REDACTED {kind}]"]
+        last = end
+    return "".join([*out, text[last:]])
 
 
 def find_injection(text: str) -> str | None:

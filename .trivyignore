@@ -13,3 +13,14 @@ CVE-2026-47892
 
 # io.modelcontextprotocol.sdk:mcp-core 0.18.2 (pulled in by Spring AI 1.1): fixed only in 1.0.0, which needs Spring AI 2.
 CVE-2026-35568
+
+# Published after 2026-12-23. Same reason as above: the example stays on Spring Boot 3.5 until the Autessa
+# Spring advisor supports Spring AI 2.
+# spring-beans, spring-web, spring-webflux and spring-webmvc 6.2.19: fixed only in 7.0.9 (Spring Boot 4).
+CVE-2026-59282
+CVE-2026-47889
+CVE-2026-47893
+CVE-2026-59313
+# spring-boot-autoconfigure 3.5.16 (CRITICAL, authorization bypass through mismatched path normalization): no fixed
+# version on any line yet. Upgrade as soon as Boot 3.5 has one.
+CVE-2026-59414

@@ -15,9 +15,9 @@ The demo plays three customer messages:
 Every firewall check is printed as it happens: the prompt (USER_INPUT), the agent's tools
 (TOOL_DEFINITIONS), each tool call and tool result, and the reply (FINAL_RESPONSE).
 
-> **Blocked** here means a policy that blocks prompt injection: `ENFORCE` mode with a BLOCK rule for it, named
-> in `AUTESSA_POLICY`. Under a new account's default policy the attempt is recorded as `FLAG` and the model
-> still answers. The mock run blocks it either way.
+> **Blocked** here means that `promptInjection` is set to `BLOCK` in the agent's firewall config. A new agent's
+> firewall only records the attempt (`MONITOR`) until somebody sets the check to stop it, and the model still
+> answers. The mock run blocks it either way.
 
 ## Run it
 
@@ -59,7 +59,17 @@ Every firewall check is printed as it happens: the prompt (USER_INPUT), the agen
    $env:AUTESSA_DRIVE_ID = "<drive id>"   # the Drive with your policy documents
    ```
 
-3. **Run:**
+3. **Say which agent this is.** This is an external agent: it runs in your own app, and has its own firewall config in
+   Autessa. Make one with the Autessa CLI, and set the `firewallId` from the answer:
+
+   ```bash
+   autessa agent-firewall create-config --config '{"name": "Support agent", "userInputs": {"promptInjection": "BLOCK"}}'
+   export AUTESSA_FIREWALL_ID="<firewallId>"
+   ```
+
+   On Windows (PowerShell): `$env:AUTESSA_FIREWALL_ID = "<firewallId>"`.
+
+4. **Run:**
 
    ```bash
    python agent.py                                  # the three-turn demo
@@ -104,9 +114,9 @@ Everything else in [`agent.py`](agent.py) is a plain LangGraph agent.
 The firewall uses the run's `thread_id` as its session id, so every check in one conversation is tied together, and
 `subject_id` names the customer, so checks that follow a person (unusual requests, sensitive-records limits) see them
 in every conversation. Make the thread id in your own code when a conversation starts, never take it from the user,
-and don't reuse a fixed one: a user who can choose it can use someone else's. Verification locks and pending
-approvals belong to one conversation, not the customer, so a new conversation starts with fresh tries; if that
-matters, limit how often each customer can start one. The demo has one customer, `customer-1042`; in your app the id
+and don't reuse a fixed one: a user who can choose it can use someone else's. What is held, and a passed
+verification, belong to one conversation. Wrong answers and a lockout follow the customer, so a new conversation
+doesn't give fresh tries. The demo has one customer, `customer-1042`; in your app the id
 comes from your sign-in.
 
 ## Expected output

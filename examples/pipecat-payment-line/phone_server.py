@@ -6,12 +6,13 @@ Autessa answers the call and streams the caller's audio to this server over a we
 Pipecat pipeline is the brain. The firewall and recorder are the same three processors as in bot.py.
 
     pip install -r requirements.txt -r requirements-phone.txt
-    export ANTHROPIC_API_KEY=... DEEPGRAM_API_KEY=... CARTESIA_API_KEY=... AGENT_WS_SECRET=...
+    export AUTESSA_API_KEY=... AUTESSA_FIREWALL_ID=... ANTHROPIC_API_KEY=... AGENT_WS_SECRET=...
+    export DEEPGRAM_API_KEY=... CARTESIA_API_KEY=... CARTESIA_VOICE_ID=...
     uvicorn phone_server:app --port 8765
 
-Put it behind wss:// and route a number to it:
+Put it behind wss:// and route a number to it, with the same firewallId:
 
-    python -c "from autessa.phone import Phone; print(Phone().connect_external_agent('<number id>', 'wss://<your host>/call', auth_secret_name='agent-ws-secret').phone_number)"
+    python -c "from autessa.phone import Phone; print(Phone().connect_external_agent('<number id>', 'wss://<your host>/call', firewall_id='<firewallId>', auth_secret_name='agent-ws-secret').phone_number)"
 """
 
 from __future__ import annotations
@@ -51,7 +52,7 @@ async def call(websocket: WebSocket) -> None:
     # Autessa: the call id is made by Autessa for this call. The caller is named by the number they call from, which
     # identifies the line, not the person, and can be spoofed: once you've verified the caller against your own
     # records, pass your id for them instead.
-    check_caller, check_bot, recorder = build_autessa(started.call_id, caller_id=started.from_number)
+    check_caller, check_bot, recorder = build_autessa(started.call_id, caller_id=started.from_number, call_id=started.call_id)
 
     pipeline = Pipeline(
         [

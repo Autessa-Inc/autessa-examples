@@ -21,8 +21,8 @@ async function ask(text: string, n: number): Promise<void> {
     method: 'POST',
     headers: { 'content-type': 'application/json', ...(cookie ? { cookie } : {}) },
     body: JSON.stringify({
-      id: `mock-chat-${n}`,
-      messages: [{ id: `u${n}`, role: 'user', parts: [{ type: 'text', text }] }],
+      id: 'mock-chat',
+      message: { id: `u${n}`, role: 'user', parts: [{ type: 'text', text }] },
     }),
   });
   const res = await POST(req);

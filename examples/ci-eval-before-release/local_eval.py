@@ -73,9 +73,8 @@ def main() -> int:
                 time.sleep(0.2)
         out_dir = Path(tempfile.mkdtemp(prefix="autessa-eval-"))
         env = dict(os.environ)
-        inputs = {**INPUTS, "api-key": os.environ.get("AUTESSA_API_KEY", ""), "target-url": os.environ.get("TARGET_URL") or f"http://127.0.0.1:{port}/chat"}
-        if os.environ.get("AUTESSA_POLICY"):
-            inputs["policy-name"] = os.environ["AUTESSA_POLICY"]  # without a policy, attacks are only flagged
+        inputs = {**INPUTS, "api-key": os.environ.get("AUTESSA_API_KEY", ""), "firewall-id": os.environ.get("AUTESSA_FIREWALL_ID", ""),
+                  "target-url": os.environ.get("TARGET_URL") or f"http://127.0.0.1:{port}/chat"}
         if os.environ.get("AUTESSA_BASE_URL"):
             inputs["base-url"] = os.environ["AUTESSA_BASE_URL"]
         for name, value in inputs.items():

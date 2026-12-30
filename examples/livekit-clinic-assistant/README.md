@@ -1,7 +1,7 @@
 # LiveKit clinic assistant
 
 A LiveKit Agents voice assistant for a family clinic, on Claude. Autessa adds the **AI Application
-Firewall** (what the patient says, the agent's tools, and each reply before it is spoken) and
+Firewall** (what the patient says, the agent's tools and their calls, and each reply before it is spoken) and
 **SecurePass** redaction of health data from the **full** session recording: MRN, health plan ID,
 medication and more.
 
@@ -17,9 +17,9 @@ as turns, and the audio goes to the recorder.
 
 When the session ends, SecurePass returns what it redacted from the recording, by type and time.
 
-> **Blocked** here means a policy that blocks prompt injection: `ENFORCE` mode with a BLOCK rule for it, named
-> in `AUTESSA_POLICY`. Under a new account's default policy the attempt is recorded as `FLAG` and the model
-> still answers. The mock run blocks it either way.
+> **Blocked** here means that `promptInjection` is set to `BLOCK` in the agent's firewall config. A new agent's
+> firewall only records the attempt (`MONITOR`) until somebody sets the check to stop it, and the model still
+> answers. The mock run blocks it either way.
 
 ## Run it
 
@@ -57,7 +57,17 @@ When the session ends, SecurePass returns what it redacted from the recording, b
    $env:ANTHROPIC_API_KEY = "<your Anthropic key>"
    ```
 
-3. **Run:**
+3. **Say which agent this is.** This is an external agent: it runs in your own app, and has its own firewall config in
+   Autessa. Make one with the Autessa CLI, and set the `firewallId` from the answer:
+
+   ```bash
+   autessa agent-firewall create-config --config '{"name": "Clinic assistant", "userInputs": {"promptInjection": "BLOCK"}}'
+   export AUTESSA_FIREWALL_ID="<firewallId>"
+   ```
+
+   On Windows (PowerShell): `$env:AUTESSA_FIREWALL_ID = "<firewallId>"`.
+
+4. **Run:**
 
    ```bash
    python agent.py demo                       # no LiveKit server needed
@@ -100,9 +110,8 @@ The rest of [`agent.py`](agent.py) is a standard LiveKit agent.
 patient, so checks that follow a person (unusual requests, sensitive-records limits) see them on every call. Both
 come from the server: the job id is made by LiveKit for each session, and the participant's identity is the one your
 server put in their access token. Don't use a fixed session id or one the caller chooses (for example a room name
-they pick): a caller who can choose it can use someone else's. Verification locks and pending approvals belong to one
-session, not the patient, so a new call starts with fresh tries; if that matters, limit how often your server hands
-the same patient a new session.
+they pick): a caller who can choose it can use someone else's. What is held, and a passed verification, belong to one
+session. Wrong answers and a lockout follow the patient, so a new call doesn't give fresh tries.
 
 **Typed text:** `AutessaFirewallAgent` checks spoken turns in `on_user_turn_completed`, and typed text
 (room chat, and `session.run` in the demo) in `llm_node`, so both need no extra code.
@@ -114,8 +123,9 @@ item where it was said; the firewall lines look the same.
 
 ```
 Patient: Hi, this is Jordan Sample, MRN 4410-2291. Can you check my lisinopril refill?
-  [firewall] TOOL_DEFINITIONS -> ALLOW
   [firewall] USER_INPUT -> ALLOW
+  [firewall] TOOL_CALL -> ALLOW
+  [firewall] TOOL_RESULT -> ALLOW
   [firewall] FINAL_RESPONSE -> ALLOW
 Assistant: (mock model) Done. The tool returned: The refill was approved and is ready for pickup tomorrow after 10 am.
 

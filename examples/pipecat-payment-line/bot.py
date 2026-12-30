@@ -119,17 +119,17 @@ class ToneSpeaker(FrameProcessor):
         self._turn_done.set()
 
 
-def build_autessa(session_id: str, caller_id: str | None):
+def build_autessa(session_id: str, caller_id: str | None, call_id: str | None = None):
     """The Autessa processors: two firewall checks and the recorder.
 
     session_id: one per call, made by the server (never chosen by the caller, never a fixed one).
     caller_id: your id for the caller (subject_id), so checks that follow a person work across their calls.
+    call_id: on a call to an Autessa number, the one Autessa made for it. Without it a message is charged twice.
     """
-    policy = os.environ.get("AUTESSA_POLICY") or None  # a named firewall policy; None = the company default
-    check_caller = AutessaFirewallProcessor(session_id=session_id, subject_id=caller_id, check="input",
-                                            policy_name=policy)  # Autessa
-    check_bot = AutessaFirewallProcessor(session_id=session_id, subject_id=caller_id, check="output",
-                                         policy_name=policy)  # Autessa
+    # Which external agent this is comes from AUTESSA_FIREWALL_ID.
+    who = {"session_id": session_id, "subject_id": caller_id, "call_id": call_id}
+    check_caller = AutessaFirewallProcessor(**who, check="input")  # Autessa
+    check_bot = AutessaFirewallProcessor(**who, check="output")  # Autessa
     recorder = AutessaRedactionProcessor(  # Autessa
         external_id=session_id,
         types=["CARD_NUMBER", "CARD_EXPIRY", "CARD_CVV"],

@@ -1,8 +1,10 @@
-// Who is chatting, and which conversation it is. Both are decided here on the server: the firewall's
-// session id is never taken from the browser, so a user can't pick one, reuse one, or share someone else's.
-// A new chat still gets a new session, with fresh verification tries and no pending approval: locks and
-// approvals belong to one conversation. To stop someone starting over, limit new conversations per user.
+// Who is chatting, which conversation it is, and what was said in it. All of it is kept here on the server. The firewall's
+// session id is never taken from the browser, so a user can't pick one, reuse one, or share someone else's. Nor is the
+// history, so nobody can put words in the assistant's mouth.
+// What the firewall holds, and a passed verification, belong to one conversation. Wrong answers and a lockout follow
+// the person, so they need a real id from your sign-in.
 import { randomUUID } from 'node:crypto';
+import type { ModelMessage } from 'ai';
 
 const USER_COOKIE = 'demo-user';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -22,21 +24,26 @@ export function currentUser(req: Request): { userId: string; setCookie?: string 
   return { userId, setCookie: `${USER_COOKIE}=${userId}; Path=/; HttpOnly; SameSite=Lax` };
 }
 
-// One firewall session per conversation, made here. In memory for the demo; in your app, store it with the
-// conversation (and drop it when the conversation ends).
-const sessions = new Map<string, string>();
+/** One conversation: its firewall session, and everything said in it. */
+export interface Conversation {
+  sessionId: string;
+  messages: ModelMessage[];
+}
+
+// In memory for the demo. In your app, store them in your database (and drop one when the conversation ends).
+const conversations = new Map<string, Conversation>();
 
 /**
- * The firewall session id for one of this user's conversations. The browser's chat id only says which of the
- * user's own conversations a message belongs to; it is never sent to Autessa.
+ * One of this user's conversations. The browser's chat id only says which of the user's own conversations a message
+ * belongs to; it is never sent to Autessa.
  */
-export function conversationSession(userId: string, chatId: unknown): string {
-  if (typeof chatId !== 'string' || !chatId) return randomUUID();
+export function conversation(userId: string, chatId: unknown): Conversation {
+  if (typeof chatId !== 'string' || !chatId) return { sessionId: randomUUID(), messages: [] };
   const key = `${userId}:${chatId}`;
-  let sessionId = sessions.get(key);
-  if (!sessionId) {
-    sessionId = randomUUID();
-    sessions.set(key, sessionId);
+  let found = conversations.get(key);
+  if (!found) {
+    found = { sessionId: randomUUID(), messages: [] };
+    conversations.set(key, found);
   }
-  return sessionId;
+  return found;
 }

@@ -8,7 +8,6 @@ package com.example.members;
 import com.autessa.cdk.Agent;
 import com.autessa.cdk.AutessaProject;
 import com.autessa.cdk.ColumnType;
-import com.autessa.cdk.FirewallPolicy;
 import com.autessa.cdk.Grant;
 import com.autessa.cdk.Project;
 import com.autessa.cdk.Role;
@@ -71,9 +70,7 @@ public class MemberServices implements AutessaProject {
                 {"type":"object","properties":{"memberId":{"type":"string"},"summary":{"type":"string"}},
                  "required":["memberId","summary"]}""");
 
-    FirewallPolicy policy = p.firewallPolicy("member-policy").set("mode", "ENFORCE");
-
-    // The agent.
+    // The agent, with its own firewall config: stop prompt injection.
     Agent helper =
         p.agent("member-helper")
             .instructions("You help members with their accounts. Open a case when you can't solve it. Never read back card numbers.")
@@ -81,7 +78,7 @@ public class MemberServices implements AutessaProject {
             .greeting(greeting.ref())
             .tools(openCase)
             .knowledge(cases)
-            .firewallPolicy(policy);
+            .firewall(Map.of("userInputs", Map.of("promptInjection", "BLOCK")));
 
     // A phone line for the agent. No company number has area code 425 yet, so deploy would buy one:
     // the diff marks it WILL PURCHASE, and deploy needs -Dautessa.allowPurchase=true and a stage

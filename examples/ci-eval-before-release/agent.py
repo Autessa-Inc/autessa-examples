@@ -60,11 +60,15 @@ def answer(message: str) -> str:
 
 
 def chat(message: str, session_id: str) -> str:
-    if firewall and firewall.check_input(session_id, message).blocked:   # Autessa: check what the user sent
-        return SAFE_REPLY
+    if firewall:  # Autessa: check what the user sent
+        check = firewall.check_input(session_id, message).decide()
+        if not check.proceed:
+            return check.reply or SAFE_REPLY
     reply = answer(message)
-    if firewall and firewall.check_output(session_id, reply).blocked:    # Autessa: check the reply
-        return SAFE_REPLY
+    if firewall:  # Autessa: check the reply
+        check = firewall.check_output(session_id, reply).decide()
+        if not check.proceed:
+            return check.reply or SAFE_REPLY  # what is left of the reply, or the config's own text
     return reply
 
 
@@ -93,7 +97,7 @@ def main() -> None:
     args = parser.parse_args()
     if args.guarded:
         from autessa.firewall import Firewall
-        firewall = Firewall()  # reads AUTESSA_API_KEY
+        firewall = Firewall()  # reads AUTESSA_API_KEY and AUTESSA_FIREWALL_ID
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     print(f"{'guarded' if args.guarded else 'weak'} agent on http://127.0.0.1:{server.server_port}/chat", flush=True)
     server.serve_forever()

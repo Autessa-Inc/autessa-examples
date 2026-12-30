@@ -1,10 +1,16 @@
 'use client';
 
 import { useChat } from '@ai-sdk/react';
+import { DefaultChatTransport } from 'ai';
 import { useState } from 'react';
 
+// Only the new message is sent: the server keeps what was said before.
+const transport = new DefaultChatTransport({
+  prepareSendMessagesRequest: ({ id, messages }) => ({ body: { id, message: messages.at(-1) } }),
+});
+
 export default function Page() {
-  const { messages, sendMessage, status } = useChat();
+  const { messages, sendMessage, status } = useChat({ transport });
   const [input, setInput] = useState('');
 
   return (

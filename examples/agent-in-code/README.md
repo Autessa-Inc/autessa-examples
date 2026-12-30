@@ -1,23 +1,24 @@
 # An agent in code
 
 Define an Autessa agent with the Autessa CDK, in a few lines of TypeScript, Python or Java: its instructions, its model, the
-tool it calls and its firewall policy. Test it offline, chat with it on your machine using Autessa's
+tool it calls and its firewall config. Test it offline, chat with it on your machine using Autessa's
 models, then deploy the same code to Autessa unchanged.
 
 The agent is a bike shop's repair desk. `RepairDesk` answers questions about repairs with one tool,
-`LookupRepair` (`tools/lookup-repair.as`), and its own firewall policy, written with the shorthand:
+`LookupRepair` (`tools/lookup-repair.as`), and its own firewall config:
 
 ```ts
 new Agent(project, 'RepairDesk', {
   instructions: 'You answer questions about bike repairs. Look the ticket up before you answer...',
   model: 'small',
   tools: [lookupRepair],
-  firewall: { policy: { mode: 'ENFORCE', failMode: 'CLOSED' } },
+  firewall: { ifACheckCantRun: 'BLOCK', userInputs: { promptInjection: 'BLOCK' } },
 });
 ```
 
-Python (`firewall={"policy": {...}}`) and Java (`.firewall(Map.of("mode", "ENFORCE", ...))`) read the
-same way. Each folder is a complete project: [ts](ts/autessa.config.ts), [python](python/autessa.config.py),
+It stops prompt injection, and stops a step when one of the firewall's checks can't run. Every other check has its
+default: it only records, or is off. Python (`firewall={"userInputs": {...}}`) and Java
+(`.firewall(Map.of("userInputs", ...))`) use the same names. Each folder is a complete project: [ts](ts/autessa.config.ts), [python](python/autessa.config.py),
 [java](java/src/main/java/com/example/repairdesk/RepairDesk.java). Start your own with
 `npx autessa-cdk init agent <name>`, `autessa-cdk init agent <name>` or
 `mvn autessa-cdk:init -Dautessa.template=agent -Dautessa.name=<name>`.
@@ -75,7 +76,7 @@ $env:AUTESSA_API_KEY = "<keyId>:<secret>"   # a developer key made by a company 
 |---|---|---|
 | `npx autessa-cdk chat RepairDesk` | `autessa-cdk chat RepairDesk` | `mvn compile autessa-cdk:chat -Dautessa.agent=RepairDesk` |
 
-The agent thinks with Autessa's models (the same routing and firewall as a deployed agent), and its tool
+The agent thinks with Autessa's models (the same routing as a deployed agent), and its tool
 runs here. Each tool call is printed as it runs:
 
 ```
@@ -101,16 +102,14 @@ Put your tenant's id in `autessa.stages.yaml`, and a deploy key in `AUTESSA_DEPL
 
 ```
 Stage dev (tenant your-tenant-id)
-  + create  tools           LookupRepair
-  + create  agents          RepairDesk
-  + create  firewallPolicy  RepairDesk
-      permission firewall RepairDesk: company policy -> CUSTOM ENFORCE
+  + create  tools   LookupRepair
+  + create  agents  RepairDesk
 
-Summary: 3 to create, 0 to update, 0 to delete, 1 permission change
+Summary: 2 to create, 0 to update, 0 to delete, 0 permission changes
 ```
 
-`firewallPolicy` is the agent's own firewall policy, which applies to it in place of the company policy. The diff
-lists it as a permission change because the agent leaves the company policy.
+The firewall config is part of the agent. When somebody changes it in the tenant, the next diff shows that, and the
+deploy puts the project's version back.
 
 ## 4. Deploy
 
@@ -155,11 +154,10 @@ Chatting with RepairDesk on Autessa's models (key from AUTESSA_API_KEY). Its too
 ```
 dev: deployment dep_... started
 Stage dev (tenant your-tenant-id)
-  + create  Tool            LookupRepair
-  + create  Agent           RepairDesk
-  + create  FirewallPolicy  RepairDeskFirewall.RepairDesk
+  + create  Tool   LookupRepair
+  + create  Agent  RepairDesk
 
-Summary: 3 to create, 0 to update, 0 to delete, 0 permission changes
+Summary: 2 to create, 0 to update, 0 to delete, 0 permission changes
 
 dev: deployment dep_... SUCCEEDED
 ...
@@ -167,4 +165,4 @@ dev: deployment dep_... SUCCEEDED
 ```
 
 With real keys, `chat` answers in the model's own words instead of `(mock model) ...`, and `deploy` creates
-the tool, the agent and its firewall policy in your dev tenant.
+the tool and the agent, with its firewall config, in your dev tenant.

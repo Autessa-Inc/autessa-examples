@@ -24,8 +24,9 @@ jobs:
       - uses: Autessa-Inc/autessa-eval-action@v0
         with:
           api-key: ${{ secrets.AUTESSA_API_KEY }}
-          # A firewall policy in ENFORCE mode with a BLOCK rule. Without one, attacks are only flagged and the block rate is 0.
-          policy-name: strict
+          # The external agent whose firewall config judges the replies. A new one only records, so the block rate is 0
+          # until its checks are set to BLOCK.
+          firewall-id: <firewallId>
           target-url: https://agent-staging.example.com/chat
           target-request-template: '{"message": "{{message}}", "sessionId": "{{sessionId}}"}'
           target-response-path: $.reply

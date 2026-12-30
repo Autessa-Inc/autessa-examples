@@ -1,6 +1,6 @@
 # Autessa CDK: a member-services tenant (Java)
 
-A whole Autessa tenant in one Java class: two tables, a shared AutessaScript type, a tool, an agent with a firewall policy and its own phone line, a secret referenced by name, a small React app, roles, grants, row-level security and an API key scope. The same project deploys to two stages, `dev` and `prod`, each its own tenant. Every diff marks changes that give someone more access with `WIDENS`, and changes that cost money with `WILL PURCHASE`.
+A whole Autessa tenant in one Java class: two tables, a shared AutessaScript type, a tool, an agent with its own firewall config and phone line, a secret referenced by name, a small React app, roles, grants, row-level security and an API key scope. The same project deploys to two stages, `dev` and `prod`, each its own tenant. Every diff marks changes that give someone more access with `WIDENS`, and changes that cost money with `WILL PURCHASE`.
 
 
 ## Test it first (no account)
@@ -66,7 +66,8 @@ The project is [MemberServices.java](src/main/java/com/example/members/MemberSer
 +    Tool openCase = p.tool("open-case").source("tools/open_case.as").inputSchema(...);
 +    Agent helper = p.agent("member-helper")
 +        .instructions("You help members with their accounts. ...")
-+        .model(model.ref()).tools(openCase).knowledge(cases).firewallPolicy(policy);
++        .model(model.ref()).tools(openCase).knowledge(cases)
++        .firewall(Map.of("userInputs", Map.of("promptInjection", "BLOCK")));
 +    p.phoneNumber("member-line").country("US").areaCode("425").routeTo(helper).greeting(greeting.ref());
 +    p.app("member-portal").dir("apps/member-portal").entry("index.html").agents(helper);
 +
@@ -109,13 +110,13 @@ From the mock run below (`bash mock-run.sh`):
 == autessa-cdk:diff (dev)
 Built 8 resource(s) and 4 file(s) to .autessa/manifest.json
 !! WILL PURCHASE: this deploy would buy a phone number (costs money) on dev (YOUR_DEV_COMPANY_ID) !!
-Stage dev (YOUR_DEV_COMPANY_ID): 15 to create, 0 to update, 0 to delete, 0 unchanged
+Stage dev (YOUR_DEV_COMPANY_ID): 14 to create, 0 to update, 0 to delete, 0 unchanged
   + Table            members                schema
   + Table            cases                  schema
   + SecretRef        crm-token              description, name
   + Type             member-tier            description, name, source
   + Tool             open-case              inputSchema, source, tool
-  + Agent            member-helper          agent, autessaDbTableRef, toolRefs
+  + Agent            member-helper          agent, autessaDbTableRef, firewall, toolRefs
   + PhoneNumber      member-line            WILL PURCHASE a US number in area code 425 (monthly charge applies)
   + role             support-staff          role support-staff level none -> CASES_READ   WIDENS
   + Grant            grant:ROLE:Developer->member-helper ROLE:Developer level none -> USE   WIDENS
@@ -124,7 +125,6 @@ Stage dev (YOUR_DEV_COMPANY_ID): 15 to create, 0 to update, 0 to delete, 0 uncha
   + RowLevelSecurity f2b49985               role, rowPredicate, table, writeCheck
   + ApiKeyScope      portal-key             keyName, resources
   + App              member-portal          files, name
-  + FirewallPolicy   member-policy          agent, setting
 4 changes widen access (marked WIDENS). Review before you deploy.
 1 change WILL PURCHASE (costs money). deploy refuses it unless allowPurchase is set, and the stage must set allowPhonePurchase: true.
 == autessa-cdk:deploy (dev) without allowWiden or allowPurchase
@@ -137,7 +137,7 @@ maven exit 1 (CLIs and the deploy action: exit 4) : refused, the member-line num
 Deployment dep_4c8e8a418f started on dev (YOUR_DEV_COMPANY_ID)
 Deployment dep_4c8e8a418f on dev (YOUR_DEV_COMPANY_ID) SUCCEEDED
 == autessa-cdk:diff (dev, again)
-Stage dev (YOUR_DEV_COMPANY_ID): no changes (15 unchanged)
+Stage dev (YOUR_DEV_COMPANY_ID): no changes (14 unchanged)
 ```
 
 `autessa-cdk:deploy` refuses changes that widen access unless you add `-Dautessa.allowWiden=true`, and changes that cost money unless you add `-Dautessa.allowPurchase=true`. Add `-Dautessa.failOnWiden` to fail a CI diff whenever access widens. Each refusal fails the build with its own message naming the flag to add (Maven exits 1); the TS and Python CLIs and the deploy action report the same refusals as exit 3 (widens access, which wins when both apply) and exit 4 (costs money).

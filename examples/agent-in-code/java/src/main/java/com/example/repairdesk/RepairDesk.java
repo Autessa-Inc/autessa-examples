@@ -39,8 +39,8 @@ public class RepairDesk implements AutessaProject {
                 + " one or two sentences, and never read out payment details.")
         .model("small")
         .tools(lookupRepair)
-        // The shorthand: the agent's own firewall policy, from its settings.
-        .firewall(Map.of("mode", "ENFORCE", "failMode", "CLOSED"));
+        // The agent's own firewall config: stop prompt injection, and stop the step when a check can't run.
+        .firewall(Map.of("ifACheckCantRun", "BLOCK", "userInputs", Map.of("promptInjection", "BLOCK")));
     return p;
   }
 }

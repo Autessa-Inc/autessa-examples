@@ -66,9 +66,8 @@ def autessa_for(session_id: str, patient_id: str) -> tuple[AutessaFirewall, Aute
     """Autessa for one session. The session id is made by the server for this session, never chosen by the
     caller; the patient id tells the firewall who the session is with (subject_id), so checks that follow a
     person work across their calls."""
-    firewall = AutessaFirewall(session_id=session_id, subject_id=patient_id,
-                               policy_name=os.environ.get("AUTESSA_POLICY") or None,
-                               on_result=show_verdict)  # Autessa
+    # Autessa: which external agent this is comes from AUTESSA_FIREWALL_ID.
+    firewall = AutessaFirewall(session_id=session_id, subject_id=patient_id, on_result=show_verdict)
     recorder = AutessaRecorder(  # Autessa
         external_id=session_id,
         types=PHI_TYPES,  # health data types: off by default, turned on per request here

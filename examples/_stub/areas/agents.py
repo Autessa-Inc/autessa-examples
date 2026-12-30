@@ -4,7 +4,7 @@
 
 This is what ``chat`` calls when an agent defined in code runs on your machine. It is not a model:
 
-1. Text with an obvious injection marker is blocked, with the policy's safe reply, as the firewall would.
+1. Text with an obvious injection marker is blocked, with a safe reply, as the firewall would.
 2. After a tool result, it answers with a short summary of that result.
 3. Otherwise, if a tool's name matches words in the user's message, it calls that tool with arguments
    pulled from the message (the same rules as the Anthropic stand-in).

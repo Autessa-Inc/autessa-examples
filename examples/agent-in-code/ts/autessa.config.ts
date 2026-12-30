@@ -22,8 +22,8 @@ new Agent(project, 'RepairDesk', {
     'You answer questions about bike repairs. Look the ticket up before you answer, keep replies to one or two sentences, and never read out payment details.',
   model: 'small',
   tools: [lookupRepair],
-  // The shorthand: the agent's own firewall policy, from its settings (deploys as RepairDeskFirewall).
-  firewall: { policy: { mode: 'ENFORCE', failMode: 'CLOSED' } },
+  // The agent's own firewall config: stop prompt injection, and stop the step when a check can't run.
+  firewall: { ifACheckCantRun: 'BLOCK', userInputs: { promptInjection: 'BLOCK' } },
 });
 
 export default project;

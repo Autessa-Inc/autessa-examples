@@ -105,6 +105,7 @@ def main() -> int:
         "AUTESSA_BASE_URL": base,
         "ANTHROPIC_BASE_URL": base,
         "AUTESSA_API_KEY": "stub-key:stub-secret",
+        "AUTESSA_FIREWALL_ID": "fw_stub",
         "AUTESSA_DEPLOY_KEY": "stub-deploy:stub-secret",
         "AUTESSA_DEPLOY_KEY_DEV": "stub-deploy:dev",
         "AUTESSA_DEPLOY_KEY_PROD": "stub-deploy:prod",

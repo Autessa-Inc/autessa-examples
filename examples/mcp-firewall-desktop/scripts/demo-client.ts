@@ -19,7 +19,7 @@ const env = Object.fromEntries(Object.entries(process.env).filter((e): e is [str
 async function session(label: string, command: string, args: string[]): Promise<void> {
   console.log(`\n=== ${label} ===`);
   const client = new Client({ name: 'demo-client', version: '0.1.0' });
-  // Pass the environment through: AUTESSA_API_KEY (and AUTESSA_BASE_URL in mock mode).
+  // Pass the environment through: AUTESSA_API_KEY and AUTESSA_FIREWALL_ID (and AUTESSA_BASE_URL in mock mode).
   await client.connect(new StdioClientTransport({ command, args, env, stderr: 'ignore' }));
   const { tools } = await client.listTools();
   console.log(`tools/list: ${tools.map((t) => t.name).join(', ') || '(none)'}`);
@@ -32,6 +32,6 @@ async function session(label: string, command: string, args: string[]): Promise<
 }
 
 await session('Without the firewall', process.execPath, demoServer);
-// AUTESSA_POLICY names a firewall policy in ENFORCE mode. Without one, a new company's firewall only flags, so nothing is withheld.
-const policy = process.env.AUTESSA_POLICY ? ['--policy', process.env.AUTESSA_POLICY] : [];
-await session('With @autessa/mcp-firewall', process.execPath, [firewallCli, ...policy, '--', process.execPath, ...demoServer]);
+// AUTESSA_FIREWALL_ID says which external agent this is. A new agent's firewall only records, so nothing is withheld
+// until descriptionChecks.promptInjection is on BLOCK in its config.
+await session('With @autessa/mcp-firewall', process.execPath, [firewallCli, '--', process.execPath, ...demoServer]);

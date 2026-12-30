@@ -39,7 +39,7 @@ LEVELS = {"VIEW": 1, "USE": 2, "EDIT": 3, "ADMIN": 4}
 ADOPT_FIELD = "ADOPT existing resource"
 REF_TOKEN = re.compile(r"\{\{\s*ref:([A-Za-z][A-Za-z0-9_.-]*)\s*}}")
 #: What `{{ref:...}}` can name.
-REFERABLE = ("tables", "tools", "agents", "managers", "scheduledEvents", "webhooks", "mcpServers", "externalConnectors")
+REFERABLE = ("tables", "tools", "agents", "managers", "scheduledEvents", "webhooks", "mcpServers", "externalAgents", "externalConnectors")
 #: Who can get in, narrowest first.
 REACH = {"COMPANY_MEMBERS": 0, "TOKEN": 1, "AUTH_CODE": 2, "CUSTOM_AUTH": 3, "PUBLIC": 4}
 
@@ -51,13 +51,15 @@ def _squash(logical_id: str) -> str:
 def _refusal(manifest: dict, have: dict) -> str | None:
     """Why the deploy API would answer 400, or None."""
     resources = manifest.get("resources") or {}
+    if manifest.get("firewallPolicies"):
+        return "Firewall policies are gone: each agent has its own firewall config. Set it on the agent."
     known = {r.get("logicalId") for kind in REFERABLE for r in resources.get(kind) or []}
     known |= {a.get("logicalId") for a in manifest.get("apps") or []}
     for tool in resources.get("tools") or []:
         for name in REF_TOKEN.findall(json.dumps(tool)):
             if name not in known:
                 return (f'Tool "{tool.get("logicalId")}" names {{{{ref:{name}}}}}, which is not a project table, tool, '
-                        "agent, manager, schedule, webhook, MCP server or app.")
+                        "agent, external agent, manager, schedule, webhook, MCP server or app.")
     tables = {_squash(str(t.get("logicalId"))) for t in resources.get("tables") or []}
     for role in (manifest.get("permissions") or {}).get("roles") or []:
         for raw in role.get("permissions") or []:
@@ -189,8 +191,6 @@ def _flatten(manifest: dict) -> dict[str, dict]:
             out[str(lid)] = {"kind": _kind_name(kind), "item": item}
     for app in manifest.get("apps") or []:
         out[str(app.get("logicalId") or app.get("name"))] = {"kind": "App", "item": app}
-    for pol in manifest.get("firewallPolicies") or []:
-        out[str(pol.get("logicalId") or pol.get("name") or pol.get("agent"))] = {"kind": "FirewallPolicy", "item": pol}
     return out
 
 
@@ -205,7 +205,7 @@ def _kind_name(key: str) -> str:
     names = {"tables": "Table", "tools": "Tool", "types": "Type", "agents": "Agent", "managers": "Manager",
              "triggers": "Trigger", "scheduledEvents": "ScheduledEvent", "webhooks": "Webhook", "mcpServers": "McpServer",
              "customApps": "App", "apps": "App", "phoneNumbers": "PhoneNumber", "roles": "Role", "grants": "Grant",
-             "rowLevelSecurity": "RowLevelSecurity", "apiKeyScopes": "ApiKeyScope", "secrets": "SecretRef", "secretRefs": "SecretRef"}
+             "externalAgents": "ExternalAgent", "rowLevelSecurity": "RowLevelSecurity", "apiKeyScopes": "ApiKeyScope", "secrets": "SecretRef", "secretRefs": "SecretRef"}
     return names.get(key, key[:1].upper() + key[1:].rstrip("s"))
 
 

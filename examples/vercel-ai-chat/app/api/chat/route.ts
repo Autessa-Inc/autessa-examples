@@ -1,14 +1,28 @@
-import { convertToModelMessages, type UIMessage } from 'ai';
 import { chat } from '../../../lib/agent';
-import { conversationSession, currentUser } from '../../../lib/session';
+import { conversation, currentUser } from '../../../lib/session';
 
 export const maxDuration = 60;
 
+/** The new message's text. Nothing else in it is used, so a browser can't send a message of the assistant or a tool's result. */
+function textOf(message: unknown): string {
+  const parts = (message as { parts?: unknown } | null)?.parts;
+  if (!Array.isArray(parts)) return '';
+  return parts.map((p) => (p?.type === 'text' && typeof p.text === 'string' ? p.text : '')).join('');
+}
+
 export async function POST(req: Request) {
-  const { id, messages }: { id?: string; messages: UIMessage[] } = await req.json();
-  // Autessa: the user and the conversation's session id come from the server, not from the request body.
+  const { id, message }: { id?: string; message?: unknown } = await req.json();
+  const text = textOf(message);
+  if (!text.trim()) return new Response('Send a message with text.', { status: 400 });
+  // Autessa: the user, the conversation's session id and what was said before come from the server, not from the request.
   const { userId, setCookie } = currentUser(req);
-  const sessionId = conversationSession(userId, id);
-  const result = await chat(await convertToModelMessages(messages), { sessionId, subjectId: userId });
+  const { sessionId, messages } = conversation(userId, id);
+  const asked = { role: 'user' as const, content: text };
+  const result = await chat([...messages, asked], {
+    sessionId,
+    subjectId: userId,
+    onAnswer: (answer) => void messages.push(asked, ...answer),
+  });
+  void result.consumeStream(); // the answer is kept also when the browser goes away
   return result.toUIMessageStreamResponse(setCookie ? { headers: { 'set-cookie': setCookie } } : undefined);
 }
